@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laa Bella Unisex Salon — Hair, Colour, Skin, Bridal &amp; Grooming · Connaught Place, New Delhi</title>
+<meta name="description" content="Laa Bella Unisex Salon — premium hair, colour, skin, bridal and grooming at Shop No. 4, Asia House, KG Marg, Connaught Place, New Delhi 110001. Open 10 AM – 8 PM, closed Tuesdays.">
+<meta name="theme-color" content="#04211a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2304211a'/%3E%3Ctext x='32' y='45' font-size='40' text-anchor='middle' font-family='serif' fill='%23d6834a'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HairSalon","name":"Laa Bella Unisex Salon","telephone":"+919582078705","address":{"@type":"PostalAddress","streetAddress":"Shop No. 4, Asia House, KG Marg, Connaught Place","addressLocality":"New Delhi","postalCode":"110001","addressCountry":"IN"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"20:00"}]}
+</script>
+<style>
+/* ===== THEME TOKENS — one system for the whole page ===== */
+:root{
+  --bg:#04211a;
+  --bg-deep:#031712;
+  --panel:rgba(6,40,31,.86);
+  --ivory:#f4ecdc;
+  --ivory-dim:#cdc6b2;
+  --copper:#c8763f;
+  --copper-hi:#e39a62;
+  --copper-fill:#d6834a;
+  --line:rgba(227,154,98,.30);
+  --line-soft:rgba(244,236,220,.12);
+
+  /* spacing scale */
+  --s-1:4px; --s-2:8px; --s-3:16px; --s-4:24px; --s-5:32px; --s-6:48px; --s-7:72px; --s-8:112px;
+  --gutter:clamp(20px,5vw,48px);
+
+  /* one radius, one easing, two durations */
+  --r:6px;
+  --ease:cubic-bezier(.215,.61,.355,1);
+  --t:.3s;
+  --t-slow:.9s;
+
+  --serif:'Fraunces','Playfair Display',Georgia,serif;
+  --sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{
+  margin:0;min-height:100vh;overflow-x:clip;
+  font-family:var(--sans);font-weight:400;font-size:1rem;line-height:1.65;color:var(--ivory);
+  background:
+    radial-gradient(1200px 700px at 85% -10%,#0d4a39 0%,transparent 60%),
+    radial-gradient(900px 700px at -10% 60%,#073226 0%,transparent 60%),
+    linear-gradient(180deg,var(--bg) 0%,var(--bg-deep) 100%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+::selection{background:var(--copper);color:var(--bg-deep)}
+:focus-visible{outline:2px solid var(--copper-hi);outline-offset:3px;border-radius:var(--r)}
+
+#stage3d{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+main,footer,.nav{position:relative;z-index:1}
+.nav{position:fixed;z-index:50}
+
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--gutter)}
+section{position:relative;scroll-margin-top:72px}
+.section-pad{padding-block:var(--s-8)}
+
+/* ===== TYPE ===== */
+.display,h1,h2,h3{font-family:var(--serif);font-variation-settings:"opsz" 144;font-weight:300;letter-spacing:-.01em;text-shadow:0 2px 24px rgba(3,23,18,.7)}
+h2{font-size:clamp(2.2rem,5vw,4rem);line-height:1.05}
+h2 em,h1 em{font-style:italic;color:var(--copper-hi);font-weight:300}
+h3{font-size:1.5rem;line-height:1.2;font-weight:400}
+.lead{color:var(--ivory-dim);font-size:1.0625rem;max-width:46ch;text-shadow:0 1px 14px rgba(3,23,18,.9)}
+.eyebrow{display:flex;align-items:center;gap:var(--s-3);font-size:.75rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--copper-hi);margin-bottom:var(--s-4)}
+.eyebrow::before{content:"";width:40px;height:1px;background:var(--copper-hi);flex:none}
+.rule{height:1px;background:linear-gradient(90deg,var(--line),transparent);transform-origin:left}
+
+/* ===== BUTTONS ===== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
+  padding:14px var(--s-4);min-height:48px;border-radius:var(--r);
+  font-family:var(--sans);font-weight:600;font-size:.95rem;letter-spacing:.02em;line-height:1;
+  border:1px solid transparent;cursor:pointer;
+  transition:transform var(--t) var(--ease),background-color var(--t) var(--ease),border-color var(--t) var(--ease),color var(--t) var(--ease);
+}
+.btn svg{width:18px;height:18px;flex:none}
+.btn--primary{background:var(--copper-fill);color:var(--bg-deep)}
+.btn--primary:hover{background:var(--copper-hi);transform:translateY(-2px)}
+.btn--ghost{border-color:rgba(244,236,220,.38);color:var(--ivory);background:rgba(3,23,18,.35)}
+.btn--ghost:hover{border-color:var(--copper-hi);color:var(--copper-hi);transform:translateY(-2px)}
+.btn--lg{padding:18px var(--s-5);min-height:60px;font-size:1.05rem}
+.ico{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== NAV ===== */
+.nav{top:0;left:0;right:0;transition:background-color var(--t) var(--ease),border-color var(--t) var(--ease);border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(3,23,18,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom-color:var(--line-soft)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);height:72px}
+.logo{font-family:var(--serif);font-variation-settings:"opsz" 144;font-size:1.5rem;font-weight:400;letter-spacing:-.01em;display:flex;align-items:baseline;gap:var(--s-2)}
+.logo span{color:var(--copper-hi);font-style:italic;font-weight:300}
+.nav-links{display:flex;align-items:center;gap:var(--s-5)}
+.nav-links a:not(.btn){position:relative;font-size:.9rem;font-weight:500;color:var(--ivory-dim);padding:var(--s-2) 0;transition:color var(--t) var(--ease)}
+.nav-links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--copper-hi);transform:scaleX(0);transform-origin:left;transition:transform var(--t) var(--ease)}
+.nav-links a:not(.btn):hover{color:var(--ivory)}
+.nav-links a:not(.btn):hover::after{transform:scaleX(1)}
+.nav-links .btn{min-height:44px;padding:12px 20px}
+.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line-soft);border-radius:var(--r);background:transparent;color:var(--ivory);cursor:pointer;align-items:center;justify-content:center}
+.menu-btn span,.menu-btn span::before{display:block;width:18px;height:1.5px;background:currentColor;position:relative;transition:transform var(--t) var(--ease)}
+.menu-btn span::before{content:"";position:absolute;top:6px;left:0}
+.nav.open .menu-btn span{transform:translateY(3px) rotate(45deg)}
+.nav.open .menu-btn span::before{transform:translateY(-6px) rotate(-90deg);top:6px}
+.nav-right{display:flex;align-items:center;gap:var(--s-3)}
+.nav-book-m{display:none}
+
+/* ===== HERO ===== */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 var(--s-5);text-align:center}
+.hero h1{font-size:clamp(2.5rem,min(9vw,13vh),9rem);line-height:.98;font-weight:300}
+.mask{display:block;overflow:hidden;padding:.06em 0 .1em;margin:-.06em 0 -.1em}
+.line{display:block}
+.stage{display:block;position:relative;width:100%}
+.stage--hero{height:clamp(240px,44vh,460px)}
+.stage::before,.stage::after{content:"";position:absolute;pointer-events:none;transition:transform var(--t) var(--ease)}
+.stage--hero::before{left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(227,154,98,.5),transparent);transform:translateY(calc(var(--gy,0) * 14px))}
+.stage--hero::after{top:0;bottom:0;left:50%;width:1px;background:linear-gradient(180deg,transparent,rgba(227,154,98,.35),transparent);transform:translateX(calc(var(--gx,0) * 14px))}
+.hero-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--s-4)}
+.chip{display:inline-flex;align-items:center;min-height:48px;padding:0 var(--s-4);border:1px solid var(--line);border-radius:var(--r);font-size:.8rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--copper-hi);background:rgba(3,23,18,.55)}
+.hero-meta{margin-top:var(--s-5);display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s-2) var(--s-5);font-size:.85rem;color:var(--ivory-dim);text-shadow:0 1px 12px rgba(3,23,18,.9)}
+
+/* ===== SERVICES ===== */
+.svc-grid{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:var(--s-7);align-items:start}
+.svc-side{position:sticky;top:104px}
+.stage--svc{height:clamp(260px,46vh,440px);margin-top:var(--s-5)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s-4)}
+.card{
+  position:relative;overflow:hidden;min-height:240px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:var(--s-5);
+  padding:var(--s-5);background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  transition:transform var(--t) var(--ease),border-color var(--t) var(--ease);
+}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity var(--t) var(--ease);
+  background:radial-gradient(260px circle at var(--px,50%) var(--py,50%),rgba(227,154,98,.18),transparent 65%)}
+.card:hover{transform:translateY(-4px);border-color:var(--line)}
+.card:hover::before{opacity:1}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;color:var(--copper-hi)}
+.card-no{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--ivory-dim)}
+.card h3{margin-bottom:var(--s-2)}
+.card p{color:var(--ivory-dim);font-size:.975rem}
+.stage--m{display:none}
+
+/* ===== BRIDAL ===== */
+.bridal{border-block:1px solid var(--line-soft);background:linear-gradient(180deg,rgba(9,56,43,.62),rgba(4,30,23,.8))}
+.bridal-top{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--s-6);align-items:center}
+.bridal-head .btn{margin-top:var(--s-5)}
+.stage--bridal{height:clamp(260px,40vh,420px)}
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-5);margin-top:var(--s-7)}
+.point{position:relative;padding-top:var(--s-5)}
+.point::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--copper-hi),var(--line) 60%,transparent)}
+.point-no{font-family:var(--serif);font-style:italic;font-weight:300;font-size:3.5rem;line-height:1;color:var(--copper-hi);display:block;margin-bottom:var(--s-3)}
+.point h3{margin-bottom:var(--s-2)}
+.point p{color:var(--ivory-dim);max-width:34ch}
+
+/* ===== VISIT ===== */
+.visit-head{margin-bottom:var(--s-6)}
+.visit-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--s-6);align-items:stretch}
+.details{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r);padding:var(--s-2) var(--s-5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.detail{display:grid;grid-template-columns:28px 1fr;gap:var(--s-4);padding:var(--s-5) 0;border-bottom:1px solid var(--line-soft)}
+.detail:last-child{border-bottom:0}
+.detail .ico{width:24px;height:24px;color:var(--copper-hi);margin-top:2px}
+.detail dt{font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--copper-hi);margin-bottom:var(--s-1)}
+.detail dd{margin:0;font-size:1.1rem}
+.detail dd a{transition:color var(--t) var(--ease)}
+.detail dd a:hover{color:var(--copper-hi)}
+.status{display:inline-flex;align-items:center;gap:var(--s-2);margin-top:var(--s-2);font-size:.85rem;color:var(--ivory-dim)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--copper-hi);display:inline-block}
+.status.closed i{background:transparent;border:1px solid var(--ivory-dim)}
+.maplink{display:inline-block;margin-top:var(--s-2);font-size:.9rem;color:var(--copper-hi);border-bottom:1px solid var(--line);transition:border-color var(--t) var(--ease)}
+.maplink:hover{border-color:var(--copper-hi)}
+.visit-side{display:flex;flex-direction:column;gap:var(--s-4)}
+.stage--visit{flex:1;min-height:260px}
+.actions{display:grid;gap:var(--s-3)}
+.actions .btn{width:100%}
+
+/* ===== FOOTER ===== */
+footer{border-top:1px solid var(--line-soft);padding:var(--s-7) 0 var(--s-5);background:rgba(3,23,18,.7)}
+.foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s-5)}
+.foot .logo{font-size:2.25rem}
+.foot p{color:var(--ivory-dim);margin-top:var(--s-2);max-width:42ch}
+.foot-links{display:flex;gap:var(--s-5);font-size:.9rem;color:var(--ivory-dim)}
+.foot-links a{transition:color var(--t) var(--ease)}
+.foot-links a:hover{color:var(--copper-hi)}
+.copy{margin-top:var(--s-6);padding-top:var(--s-4);border-top:1px solid var(--line-soft);font-size:.85rem;color:var(--ivory-dim)}
+
+/* ===== OFFER (first visit) ===== */
+.offer{padding-top:var(--s-6)}
+.offer-card{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:var(--s-6);align-items:center;padding:var(--s-6);background:var(--panel);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.offer-card::before{content:"";position:absolute;top:-1px;left:var(--s-6);right:var(--s-6);height:1px;background:linear-gradient(90deg,var(--copper-hi),transparent)}
+.offer-card h2{font-size:clamp(1.9rem,3.6vw,2.8rem)}
+.offer-card .lead{margin-top:var(--s-3)}
+.code-label{font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--copper-hi);margin-bottom:var(--s-2)}
+.code-box{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);padding:var(--s-3) var(--s-3) var(--s-3) var(--s-4);border:1px dashed var(--copper-hi);border-radius:var(--r);background:rgba(3,23,18,.55)}
+.code-box code{font-family:var(--serif);font-variation-settings:"opsz" 144;font-size:clamp(1.25rem,2.8vw,1.7rem);font-weight:400;letter-spacing:.08em;color:var(--ivory);overflow-wrap:anywhere}
+.code-box .btn{min-height:44px;padding:12px var(--s-3);flex:none}
+.offer-claim{margin-top:var(--s-3);width:100%}
+.copy-note{min-height:1.4em;margin-top:var(--s-2);font-size:.85rem;color:var(--ivory-dim)}
+
+/* ===== BOOKING ===== */
+.book-grid{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:var(--s-7);align-items:start}
+.book-side{position:sticky;top:104px}
+.stage--book{height:clamp(240px,40vh,380px);margin-top:var(--s-5)}
+.book-form{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r);padding:var(--s-5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.step{border:0;border-bottom:1px solid var(--line-soft);margin:0;min-width:0;padding:var(--s-5) 0}
+.step:first-child{padding-top:0}
+.step legend{padding:0;margin-bottom:var(--s-3);font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--copper-hi)}
+.step legend b{font-family:var(--serif);font-style:italic;font-weight:300;font-size:1.1rem;letter-spacing:0;margin-right:var(--s-2);color:var(--ivory-dim)}
+.step legend small{font-size:.75rem;letter-spacing:.04em;text-transform:none;font-weight:400;color:var(--ivory-dim);margin-left:var(--s-2)}
+.opts{display:grid;gap:var(--s-2)}
+.opts--svc{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.opts--date{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
+.opts--time{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.opt{display:flex;flex-direction:column;gap:2px;min-height:48px;padding:var(--s-3);border:1px solid var(--line-soft);border-radius:var(--r);background:rgba(3,23,18,.4);cursor:pointer;transition:border-color var(--t) var(--ease),background-color var(--t) var(--ease),transform var(--t) var(--ease)}
+.opt:hover{border-color:var(--line)}
+.sr:checked + .opt{border-color:var(--copper-hi);background:rgba(214,131,74,.14)}
+.sr:focus-visible + .opt{outline:2px solid var(--copper-hi);outline-offset:2px}
+.sr:disabled + .opt{opacity:.5;cursor:not-allowed}
+.sr:disabled + .opt:hover{border-color:var(--line-soft)}
+.opt-name{font-weight:600;font-size:.95rem;line-height:1.35}
+.opt-sub{font-size:.8rem;color:var(--ivory-dim)}
+.sr:checked + .opt .opt-sub{color:var(--ivory)}
+.opt--date{align-items:center;text-align:center;padding:var(--s-3) var(--s-1);gap:0}
+.opt--date .dow{font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--copper-hi)}
+.opt--date .dnum{font-family:var(--serif);font-variation-settings:"opsz" 144;font-size:1.6rem;font-weight:300;line-height:1.15}
+.opt--date .opt-sub{font-size:.72rem}
+.opt--time{align-items:center;justify-content:center;font-weight:600;font-size:.9rem}
+.note{margin:0 0 var(--s-3);font-size:.9rem;color:var(--ivory-dim)}
+.hint{margin-top:var(--s-3);font-size:.875rem;color:var(--copper-hi)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3)}
+.field label{display:block;margin-bottom:var(--s-2);font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--copper-hi)}
+.field input{width:100%;min-height:52px;padding:14px var(--s-3);font:inherit;font-size:1rem;color:var(--ivory);background:rgba(3,23,18,.55);border:1px solid var(--line-soft);border-radius:var(--r);transition:border-color var(--t) var(--ease)}
+.field input::placeholder{color:rgba(205,198,178,.55)}
+.field input:focus{outline:none;border-color:var(--copper-hi);box-shadow:0 0 0 1px var(--copper-hi)}
+.field input[aria-invalid="true"]{border-color:var(--copper-hi)}
+.summary{margin:var(--s-5) 0 var(--s-3);color:var(--ivory-dim);font-size:.95rem}
+.summary strong{color:var(--ivory);font-weight:600}
+.book-form .btn--lg{width:100%}
+.fine{margin-top:var(--s-3);font-size:.85rem;color:var(--ivory-dim);text-align:center}
+
+/* ===== TRUST + DIRECTIONS STRIP ===== */
+.trust{margin-top:var(--s-5);display:grid;grid-template-columns:1fr 1.4fr auto;gap:var(--s-5);align-items:center;padding:var(--s-5);background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.rating{display:flex;align-items:center;gap:var(--s-3);font-size:1.05rem;font-weight:600}
+.rating .ico{width:24px;height:24px;color:var(--copper-hi);flex:none}
+.trust .status{margin-top:var(--s-3)}
+.trust-label{margin-bottom:var(--s-3);font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--copper-hi)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.slot-chip{min-height:40px;padding:0 var(--s-3);font:600 .85rem var(--sans);color:var(--ivory);background:rgba(3,23,18,.45);border:1px solid var(--line);border-radius:var(--r);cursor:pointer;transition:border-color var(--t) var(--ease),color var(--t) var(--ease),transform var(--t) var(--ease)}
+.slot-chip:hover{border-color:var(--copper-hi);color:var(--copper-hi);transform:translateY(-2px)}
+.chips-empty{color:var(--ivory-dim);font-size:.95rem}
+
+@media (max-width:1023px){
+  .trust{grid-template-columns:1fr;gap:var(--s-4)}
+  .trust .btn{width:100%}
+}
+@media (max-width:899px){
+  .offer-card{grid-template-columns:1fr;gap:var(--s-4);padding:var(--s-5)}
+  .book-grid{grid-template-columns:1fr;gap:var(--s-5)}
+  .book-side{position:static}
+  .stage--book{height:220px;margin-top:var(--s-4)}
+}
+@media (max-width:759px){
+  .offer{padding-top:var(--s-5)}
+  .offer-card{padding:var(--s-4)}
+  .code-box{flex-direction:column;align-items:stretch;text-align:center;padding:var(--s-3)}
+  .book-form{padding:var(--s-4)}
+  .fields{grid-template-columns:1fr}
+  .opts--svc{grid-template-columns:1fr}
+  .opts--date{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+  .opts--time{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+  .trust{padding:var(--s-4)}
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:1023px){
+  .points{gap:var(--s-4)}
+}
+@media (max-width:899px){
+  .section-pad{padding-block:var(--s-7)}
+  .svc-grid{grid-template-columns:1fr;gap:var(--s-5)}
+  .svc-side{position:static}
+  .stage--svc{height:220px;margin-top:var(--s-4)}
+  .cards{grid-template-columns:1fr;gap:var(--s-3)}
+  .card{min-height:0}
+  .stage--m{display:block;height:200px}
+  .bridal-top{grid-template-columns:1fr;gap:var(--s-4)}
+  .stage--bridal{height:230px}
+  .points{grid-template-columns:1fr;gap:var(--s-5);margin-top:var(--s-5)}
+  .visit-grid{grid-template-columns:1fr;gap:var(--s-5)}
+  .stage--visit{flex:none;height:220px;min-height:0}
+}
+@media (max-width:759px){
+  .nav-in{height:64px}
+  .nav-links{
+    position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
+    background:rgba(3,23,18,.97);border-bottom:1px solid var(--line-soft);padding:var(--s-2) var(--gutter) var(--s-4);
+    visibility:hidden;opacity:0;transform:translateY(-8px);
+    transition:opacity var(--t) var(--ease),transform var(--t) var(--ease),visibility var(--t);
+  }
+  .nav.open .nav-links{visibility:visible;opacity:1;transform:none}
+  .nav-links a:not(.btn){padding:var(--s-3) 0;border-bottom:1px solid var(--line-soft);font-size:1rem}
+  .nav-links a:not(.btn)::after{display:none}
+  .nav-links .btn{display:none}
+  .menu-btn{display:inline-flex}
+  .nav-book-m{display:inline-flex;min-height:44px;padding:12px 18px}
+  .hero{padding-top:84px}
+  .stage--hero{height:clamp(220px,34vh,320px)}
+  .hero h1{font-size:clamp(2.5rem,min(10.5vw,13vh),5rem)}
+  .hero-row{flex-direction:column;gap:var(--s-3)}
+  .hero-row .btn{width:100%;max-width:340px}
+  .chip{font-size:.72rem;letter-spacing:.16em;padding:0 var(--s-3)}
+  .hero-meta{flex-direction:column;gap:var(--s-1);margin-top:var(--s-4)}
+  .card{padding:var(--s-4)}
+  .details{padding:var(--s-2) var(--s-4)}
+  .detail{gap:var(--s-3)}
+  .foot{flex-direction:column;align-items:flex-start}
+  .btn--lg{font-size:1rem;padding:16px var(--s-4)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition-duration:.01s !important}
+}
+</style>
+</head>
+<body>
+
+<canvas id="stage3d" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo" aria-label="Laa Bella Unisex Salon — home">Laa <span>Bella</span></a>
+    <div class="nav-right">
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#bridal">Bridal</a>
+        <a href="#visit">Visit</a>
+        <a class="btn btn--primary" href="#book">Book</a>
+      </nav>
+      <a class="btn btn--primary nav-book-m" href="#book">Book</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1. HERO -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <h1>
+        <span class="mask"><span class="line">Look Good.</span></span>
+        <span class="stage stage--hero" data-stage data-sec="0" data-rz="-0.5" data-ry="0.35" data-fit="1.12" aria-hidden="true"></span>
+        <span class="mask"><span class="line">Feel <em>Confident.</em></span></span>
+      </h1>
+      <div class="hero-row" data-in>
+        <span class="chip">Hair · Colour · Skin · Bridal</span>
+        <a class="btn btn--primary btn--lg" href="https://wa.me/919582078705" target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg>
+          Book on WhatsApp
+        </a>
+      </div>
+      <p class="hero-meta" data-in>
+        <span>Connaught Place, New Delhi</span>
+        <span>Open 10 AM – 8 PM · Closed Tuesdays</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- FIRST-VISIT OFFER -->
+  <section class="offer" id="offer" aria-labelledby="offerTitle">
+    <div class="wrap">
+      <div class="offer-card" data-reveal>
+        <div>
+          <div class="eyebrow">First visit</div>
+          <h2 id="offerTitle">First visit? A <em>special offer</em> is waiting for you.</h2>
+          <p class="lead">Mention this code when you book, or send it to us on WhatsApp.</p>
+        </div>
+        <div>
+          <p class="code-label">Your code</p>
+          <div class="code-box">
+            <code id="offerCode">LAABELLA-FIRST</code>
+            <button type="button" class="btn btn--ghost" id="copyBtn" aria-label="Copy code LAABELLA-FIRST">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              <span id="copyLabel">Copy code</span>
+            </button>
+          </div>
+          <p class="copy-note" id="copyNote" aria-live="polite"></p>
+          <a class="btn btn--primary btn--lg offer-claim" id="claimBtn" href="https://wa.me/919582078705?text=Hello%20Laa%20Bella!%20I%27d%20like%20to%20claim%20the%20first-visit%20offer.%20My%20code%3A%20LAABELLA-FIRST" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg>
+            Claim on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SERVICES -->
+  <section id="services" class="section-pad">
+    <div class="wrap svc-grid">
+      <div class="svc-side">
+        <div class="eyebrow" data-reveal>Services</div>
+        <h2 data-reveal>Six ways we look <em>after you</em></h2>
+        <p class="lead" style="margin-top:var(--s-4)" data-reveal>Whether you came in for a trim, a colour, a glow or a wedding, it is all done under one roof at Connaught Place.</p>
+        <div class="stage stage--svc" data-stage data-sec="1" data-rz="0.42" data-ry="-0.5" aria-hidden="true"></div>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-top">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v4H3z"/><path d="M5 11v6M8 11v6M11 11v6M14 11v6M17 11v6M20 11v6"/></svg>
+            <span class="card-no">01</span>
+          </div>
+          <div><h3>Haircuts &amp; Styling</h3><p>Precision cuts and finishing for every length, for women and men.</p></div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-8.5 8.5"/><path d="M9 11.5c-2.5-.5-4.5 1-4.5 3.2 0 1.6-.8 2.7-1.5 3.3 3.2.8 7-.2 7.5-3.5z"/></svg>
+            <span class="card-no">02</span>
+          </div>
+          <div><h3>Global Colour &amp; Balayage</h3><p>Full-head colour or hand-painted highlights, chosen to suit your tone.</p></div>
+        </article>
+
+        <div class="stage stage--m" data-stage data-sec="1" data-rz="-0.4" data-ry="0.5" aria-hidden="true"></div>
+
+        <article class="card">
+          <div class="card-top">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8c3-3 6 3 9 0s6 3 9 0M3 13c3-3 6 3 9 0s6 3 9 0M3 18c3-3 6 3 9 0s6 3 9 0"/></svg>
+            <span class="card-no">03</span>
+          </div>
+          <div><h3>Hair Spa &amp; Keratin</h3><p>Deep conditioning and smoothing treatments for dry, frizzy or tired hair.</p></div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5L17 6.5 12 10 7 6.5z"/><circle cx="12" cy="15" r="5"/></svg>
+            <span class="card-no">04</span>
+          </div>
+          <div><h3>Bridal &amp; Party Makeup</h3><p>Makeup and hair for the wedding day, and for every occasion around it.</p></div>
+        </article>
+
+        <div class="stage stage--m" data-stage data-sec="1" data-rz="0.45" data-ry="-0.45" aria-hidden="true"></div>
+
+        <article class="card">
+          <div class="card-top">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/><path d="M5 19c3-4 6-7 10-9"/></svg>
+            <span class="card-no">05</span>
+          </div>
+          <div><h3>Facials &amp; Skin Care</h3><p>Cleansing, glow and skin-care treatments matched to your skin.</p></div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="14" height="5" rx="1"/><path d="M17 10.5h4"/><path d="M6 13v3M10 13v3M14 13v3"/></svg>
+            <span class="card-no">06</span>
+          </div>
+          <div><h3>Grooming for Men</h3><p>Haircuts, beard shaping and clean-up for a sharp, easy look.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. BRIDAL -->
+  <section id="bridal" class="bridal section-pad">
+    <div class="wrap">
+      <div class="bridal-top">
+        <div class="bridal-head">
+          <div class="eyebrow" data-reveal>Bridal</div>
+          <h2 data-reveal>The Laa Bella <em>Bride</em></h2>
+          <p class="lead" style="margin-top:var(--s-4)" data-reveal>Your wedding look should be planned, tested and delivered without stress. This is how we work with every bride.</p>
+          <a class="btn btn--primary btn--lg" href="#book" data-book-service="bridal" data-reveal>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            Book your bridal trial
+          </a>
+        </div>
+        <div class="stage stage--bridal" data-stage data-sec="2" data-rz="-0.35" data-ry="0.6" aria-hidden="true"></div>
+      </div>
+
+      <div class="points">
+        <div class="point" data-reveal>
+          <span class="point-no">01</span>
+          <h3>Trial session first</h3>
+          <p>We meet before the big day, try the look together and settle every detail.</p>
+        </div>
+        <div class="point" data-reveal>
+          <span class="point-no">02</span>
+          <h3>Premium products only</h3>
+          <p>Only quality products on your skin and hair, at the trial and on the wedding day.</p>
+        </div>
+        <div class="point" data-reveal>
+          <span class="point-no">03</span>
+          <h3>On-time, calm, complete</h3>
+          <p>Hair, makeup and finishing handled in one place, ready on schedule and without a rush.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="book" class="section-pad">
+    <div class="wrap book-grid">
+      <div class="book-side">
+        <div class="eyebrow" data-reveal>Book</div>
+        <h2 data-reveal>Reserve your <em>chair</em></h2>
+        <p class="lead" style="margin-top:var(--s-4)" data-reveal>Pick a service, a day and a time. Your request opens in WhatsApp and the salon confirms the slot with you.</p>
+        <div class="stage stage--book" data-stage data-sec="3" data-rz="-0.45" data-ry="0.45" aria-hidden="true"></div>
+      </div>
+
+      <form class="book-form" id="bookForm" novalidate data-reveal>
+        <fieldset class="step" id="stepService">
+          <legend><b>01</b>Service</legend>
+          <div class="opts opts--svc" id="svcOpts"></div>
+          <p class="hint" id="hintService" aria-live="polite" hidden></p>
+        </fieldset>
+
+        <fieldset class="step" id="stepDate">
+          <legend><b>02</b>Date<small>Next 14 days · closed on Tuesdays</small></legend>
+          <div class="opts opts--date" id="dateOpts"></div>
+          <p class="hint" id="hintDate" aria-live="polite" hidden></p>
+        </fieldset>
+
+        <fieldset class="step" id="stepTime">
+          <legend><b>03</b>Time<small>Hourly, 10 AM – 8 PM</small></legend>
+          <p class="note" id="timeNote">Choose a date first to see the available times.</p>
+          <div class="opts opts--time" id="timeOpts"></div>
+          <p class="hint" id="hintTime" aria-live="polite" hidden></p>
+        </fieldset>
+
+        <fieldset class="step" id="stepYou" style="border-bottom:0;padding-bottom:0">
+          <legend><b>04</b>Your details</legend>
+          <div class="fields">
+            <div class="field">
+              <label for="bkName">Name</label>
+              <input type="text" id="bkName" name="name" autocomplete="name" placeholder="Your full name" maxlength="60">
+              <p class="hint" id="hintName" aria-live="polite" hidden></p>
+            </div>
+            <div class="field">
+              <label for="bkPhone">Phone number</label>
+              <input type="tel" id="bkPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number" maxlength="20">
+              <p class="hint" id="hintPhone" aria-live="polite" hidden></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <p class="summary" id="summary" aria-live="polite">Your selection will appear here.</p>
+        <button type="submit" class="btn btn--primary btn--lg">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg>
+          Confirm on WhatsApp
+        </button>
+        <p class="fine">This sends a booking request. The salon confirms your slot on WhatsApp.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 4. VISIT -->
+  <section id="visit" class="section-pad">
+    <div class="wrap">
+      <div class="visit-head">
+        <div class="eyebrow" data-reveal>Visit</div>
+        <h2 data-reveal>Find us in the heart of <em>Connaught Place</em></h2>
+      </div>
+      <div class="visit-grid">
+        <dl class="details" style="margin:0" data-reveal>
+          <div class="detail">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div>
+              <dt>Address</dt>
+              <dd>Shop No. 4, Asia House, KG Marg,<br>Connaught Place, New Delhi 110001</dd>
+              <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Laa+Bella+Unisex+Salon+Asia+House+KG+Marg+Connaught+Place+New+Delhi+110001" target="_blank" rel="noopener">Open in Maps</a>
+            </div>
+          </div>
+          <div class="detail">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <div>
+              <dt>Hours</dt>
+              <dd>10 AM – 8 PM · Closed Tuesdays</dd>
+            </div>
+          </div>
+          <div class="detail">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div>
+              <dt>Phone</dt>
+              <dd><a href="tel:+919582078705">+91 95820 78705</a></dd>
+            </div>
+          </div>
+        </dl>
+
+        <div class="visit-side">
+          <div class="stage stage--visit" data-stage data-sec="4" data-rz="0.55" data-ry="-0.3" aria-hidden="true"></div>
+          <div class="actions">
+            <a class="btn btn--primary btn--lg" href="https://wa.me/919582078705" target="_blank" rel="noopener">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg>
+              Chat on WhatsApp
+            </a>
+            <a class="btn btn--ghost btn--lg" href="tel:+919582078705">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Call Now
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="trust" data-reveal>
+        <div>
+          <p class="rating">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+            <span>Rated 4.3 · 86 customer ratings</span>
+          </p>
+          <span class="status" id="status" aria-live="polite"><i></i><span id="statusText">Open 10 AM – 8 PM, closed Tuesdays</span></span>
+        </div>
+        <div>
+          <p class="trust-label">Today's remaining slots</p>
+          <div class="chips" id="slotChips"></div>
+        </div>
+        <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&amp;query=Laa+Bella+Unisex+Salon%2C+KG+Marg%2C+Connaught+Place%2C+New+Delhi" target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Get Directions
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 5. FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#top" class="logo">Laa <span>Bella</span></a>
+        <p>Hair, colour, skin, bridal and grooming, in the heart of Connaught Place.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#services">Services</a>
+        <a href="#bridal">Bridal</a>
+        <a href="#visit">Visit</a>
+        <a href="tel:+919582078705">+91 95820 78705</a>
+      </nav>
+    </div>
+    <p class="copy">© 2026 Laa Bella Unisex Salon</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasGsap = !!(window.gsap && window.ScrollTrigger);
+  if (hasGsap) { gsap.registerPlugin(ScrollTrigger); gsap.defaults({ ease:'power3.out', duration:.9 }); }
+
+  /* ------------------------------------------------------------------
+     Shared bridge between the 3D scene and the page choreography
+  ------------------------------------------------------------------ */
+  var scene3d = { snip:function(){}, spin:function(){} };
+
+  /* ==================================================================
+     THREE.JS — scissors, hair strands, falling cut strands
+  ================================================================== */
+  try { initThree(); } catch (err) { console.warn('3D scene unavailable:', err); var c = document.getElementById('stage3d'); if (c) c.style.display = 'none'; }
+
+  function initThree(){
+    if (!window.THREE) throw new Error('Three.js not loaded');
+    var canvas = document.getElementById('stage3d');
+    var renderer = new THREE.WebGLRenderer({ canvas:canvas, antialias:true, alpha:true, powerPreference:'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.setClearColor(0x000000, 0);
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(35, 1, 0.1, 120);
+    var FOV_TAN = Math.tan(THREE.MathUtils.degToRad(35 / 2));
+    var clamp = THREE.MathUtils.clamp;
+    var W = 1, H = 1, halfH = 4.4, halfW = 7;
+
+    /* ---------- procedural studio environment for metal reflections ---------- */
+    (function buildEnv(){
+      var pmrem = new THREE.PMREMGenerator(renderer);
+      var env = new THREE.Scene();
+      env.add(new THREE.Mesh(new THREE.BoxGeometry(44,44,44), new THREE.MeshBasicMaterial({ color:0x0b3a2d, side:THREE.BackSide })));
+      function panel(w,h,rgb,x,y,z){
+        var m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({ side:THREE.DoubleSide }));
+        m.material.color.setRGB(rgb[0],rgb[1],rgb[2]);
+        m.position.set(x,y,z); m.lookAt(0,0,0); env.add(m);
+      }
+      panel(20,3,[7,7,6.4], 0,16,2);          // top strip light
+      panel(3,18,[6,3.2,1.5], -15,2,4);       // copper strip left
+      panel(4,14,[5,5,4.6], 15,3,6);          // soft ivory right
+      panel(14,5,[0.6,2.6,1.9], 0,-4,-16);    // emerald glow behind
+      panel(12,2,[3,2.2,1.6], 0,-14,6);       // warm floor bounce
+      panel(8,8,[2.2,2.2,2.0], 0,4,18);       // front fill
+      scene.environment = pmrem.fromScene(env, 0.02).texture;
+      pmrem.dispose();
+    })();
+
+    /* lights — copper key follows the pointer for living highlights */
+    scene.add(new THREE.AmbientLight(0xffffff, 0.15));
+    var key = new THREE.PointLight(0xffc89a, 70, 40, 2); key.position.set(3,4,8); scene.add(key);
+    var rim = new THREE.DirectionalLight(0xbfe8d6, 0.9); rim.position.set(-6,4,-4); scene.add(rim);
+
+    /* ---------- materials ---------- */
+    var chrome = new THREE.MeshStandardMaterial({ color:0xe9efec, metalness:1, roughness:0.13, envMapIntensity:1.25 });
+    var satin  = new THREE.MeshStandardMaterial({ color:0xcdd6d2, metalness:1, roughness:0.34, envMapIntensity:1.0 });
+    var copper = new THREE.MeshStandardMaterial({ color:0xc4743a, metalness:1, roughness:0.24, envMapIntensity:1.35 });
+
+    /* ---------- scissors ---------- */
+    function ext(shape, depth, bevel){
+      var g = new THREE.ExtrudeGeometry(shape, { depth:depth, bevelEnabled:!!bevel, bevelThickness:bevel||0, bevelSize:bevel||0, bevelSegments:2, curveSegments:28 });
+      g.translate(0,0,-depth/2);
+      return g;
+    }
+    // blade: cutting edge on x = 0, spine on +x, tip at the top
+    var bladeShape = new THREE.Shape();
+    bladeShape.moveTo(0,-0.12);
+    bladeShape.lineTo(0,3.45);
+    bladeShape.bezierCurveTo(0.14,3.15, 0.36,2.3, 0.37,1.3);
+    bladeShape.lineTo(0.36,-0.12);
+    bladeShape.closePath();
+    // inset plate that gives the blade a ground, two-tone face
+    var plateShape = new THREE.Shape();
+    plateShape.moveTo(0.07,0.3);
+    plateShape.lineTo(0.07,3.0);
+    plateShape.bezierCurveTo(0.17,2.8, 0.29,2.1, 0.29,1.2);
+    plateShape.lineTo(0.28,0.3);
+    plateShape.closePath();
+    // shank bending away from the blade so the rings sit side by side
+    var shankShape = new THREE.Shape();
+    shankShape.moveTo(0.3,-0.05);
+    shankShape.bezierCurveTo(0.3,-0.55, -0.1,-0.75, -0.40,-1.45);
+    shankShape.lineTo(-0.58,-1.43);
+    shankShape.bezierCurveTo(-0.34,-0.8, -0.26,-0.45, -0.22,-0.05);
+    shankShape.closePath();
+    var bossShape = new THREE.Shape();
+    bossShape.absarc(0,0,0.27,0,Math.PI*2,false);
+
+    var gBlade = ext(bladeShape, 0.06, 0.012);
+    var gPlate = ext(plateShape, 0.1, 0);
+    var gShank = ext(shankShape, 0.056, 0.012);
+    var gBoss  = ext(bossShape, 0.066, 0.012);
+    var gRing  = new THREE.TorusGeometry(0.4, 0.07, 22, 72);
+
+    function makeHalf(){
+      var g = new THREE.Group();
+      g.add(new THREE.Mesh(gBlade, chrome));
+      g.add(new THREE.Mesh(gPlate, satin));
+      g.add(new THREE.Mesh(gShank, chrome));
+      g.add(new THREE.Mesh(gBoss, chrome));
+      var ring = new THREE.Mesh(gRing, copper);
+      ring.position.set(-0.5,-1.93,0);
+      ring.scale.set(0.95,1.25,1);
+      g.add(ring);
+      return g;
+    }
+    var scis = new THREE.Group();
+    var inner = new THREE.Group(); inner.position.y = -0.4; scis.add(inner);
+    var halfA = makeHalf(); halfA.position.z = 0.045;
+    var halfB = makeHalf(); halfB.position.z = -0.045; halfB.scale.x = -1;
+    inner.add(halfA, halfB);
+
+    // copper pivot screw
+    var pivot = new THREE.Group(); inner.add(pivot);
+    var shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,0.34,32), copper); shaft.rotation.x = Math.PI/2; pivot.add(shaft);
+    [-1,1].forEach(function(s){
+      var cap = new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.16,0.04,40), copper);
+      cap.rotation.x = Math.PI/2; cap.position.z = s*0.17; pivot.add(cap);
+    });
+    var slot = new THREE.Mesh(new THREE.BoxGeometry(0.24,0.03,0.012), new THREE.MeshStandardMaterial({ color:0x4a2512, metalness:.6, roughness:.5 }));
+    slot.position.z = 0.192; slot.rotation.z = 0.7; pivot.add(slot);
+
+    var tip = new THREE.Object3D(); tip.position.set(0,3.3,0); inner.add(tip);
+    scene.add(scis);
+
+    /* ---------- hair strands (tube geometry, wind in the vertex shader) ---------- */
+    var U = { uTime:{ value:0 }, uSweep:{ value:0 }, uMouse:{ value:new THREE.Vector2() } };
+    function strandMat(color, rough, metal){
+      var m = new THREE.MeshStandardMaterial({ color:color, roughness:rough, metalness:metal, envMapIntensity:0.9 });
+      m.onBeforeCompile = function(sh){
+        sh.uniforms.uTime = U.uTime; sh.uniforms.uSweep = U.uSweep; sh.uniforms.uMouse = U.uMouse;
+        sh.vertexShader = 'attribute float aSeed;\nuniform float uTime;\nuniform float uSweep;\nuniform vec2 uMouse;\n' +
+          sh.vertexShader.replace('#include <begin_vertex>',
+            'vec3 transformed = vec3(position);\n' +
+            'float u = uv.x;\n' +
+            'float ph = aSeed * 6.2831;\n' +
+            'float k = u * u;\n' +
+            'transformed.x += sin(uTime*0.55 + u*4.5 + ph) * 0.42 * u * (0.6 + aSeed);\n' +
+            'transformed.y += cos(uTime*0.45 + u*3.5 + ph*1.7) * 0.30 * u;\n' +
+            'transformed.z += sin(uTime*0.35 + u*3.0 + ph*0.6) * 0.40 * u;\n' +
+            'transformed.x += uSweep * k * (1.2 + aSeed*1.5);\n' +
+            'transformed.y += uSweep * k * 0.5 * (aSeed - 0.5);\n' +
+            'transformed.xy += uMouse * k * (0.8 + aSeed);\n'
+          );
+      };
+      return m;
+    }
+    var strandMats = [
+      strandMat(0xc8763f, 0.38, 0.35),
+      strandMat(0x8a4a24, 0.45, 0.2),
+      strandMat(0x5e3118, 0.5, 0.15),
+      strandMat(0xd99057, 0.32, 0.4),
+      strandMat(0x3f2012, 0.55, 0.1)
+    ];
+    var hair = new THREE.Group(); scene.add(hair);
+    var narrow = window.innerWidth < 700;
+
+    function buildStrands(count, segs){
+      for (var i = 0; i < count; i++){
+        var rx = (Math.random()*2 - 1) * 9, ry = 7 - Math.random()*25, rz = -7 + Math.random()*9;
+        var len = 6 + Math.random()*8;
+        var a = -0.4 - Math.random()*0.9;                 // down and to the right
+        if (Math.random() < 0.5) a = Math.PI - a;          // or down and to the left
+        var dx = Math.cos(a), dy = Math.sin(a), px = -dy, py = dx;
+        var amp = 0.6 + Math.random()*1.0, f1 = 1.2 + Math.random()*1.2, ph = Math.random()*6.28, ph2 = Math.random()*6.28;
+        var curlR = 0.35 + Math.random()*0.5, pts = [], n = 12;
+        for (var j = 0; j < n; j++){
+          var t = j/(n-1);
+          var off = Math.sin(t*Math.PI*f1 + ph) * amp * (0.3 + t);
+          var cx = 0, cy = 0;
+          if (t > 0.7){ var ct = (t-0.7)/0.3, ang = ct*4.4; cx = Math.cos(ang)*curlR*ct; cy = Math.sin(ang)*curlR*ct; }
+          pts.push(new THREE.Vector3(
+            rx + dx*len*t + px*off + cx,
+            ry + dy*len*t + py*off + cy,
+            rz + Math.sin(t*3 + ph2)*1.0
+          ));
+        }
+        var curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.5);
+        var r = 0.014 + Math.random()*0.022;
+        var geo = new THREE.TubeGeometry(curve, segs, r, 5, false);
+        var seed = Math.random(), cnt = geo.attributes.position.count, arr = new Float32Array(cnt);
+        for (var q = 0; q < cnt; q++) arr[q] = seed;
+        geo.setAttribute('aSeed', new THREE.BufferAttribute(arr, 1));
+        var mesh = new THREE.Mesh(geo, strandMats[(Math.random()*strandMats.length)|0]);
+        mesh.frustumCulled = false;
+        hair.add(mesh);
+      }
+    }
+    buildStrands(narrow ? 30 : 44, narrow ? 90 : 120);
+
+    /* ---------- cut strands that fall and fade after each snip ---------- */
+    var cutGeos = [0,1,2].map(function(i){
+      var p = [];
+      for (var k = 0; k < 6; k++){ var t = k/5; p.push(new THREE.Vector3(Math.sin(t*5+i)*0.12*(1+i*0.3), -t*0.9, Math.cos(t*4+i)*0.08)); }
+      return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p), 20, 0.022, 5, false);
+    });
+    var cutCols = [0xc8763f, 0x8a4a24, 0xd99057, 0x5e3118];
+    var cuts = [];
+    for (var ci = 0; ci < 26; ci++){
+      var cm = new THREE.MeshStandardMaterial({ color:cutCols[ci % 4], roughness:0.4, metalness:0.3, transparent:true, opacity:0, envMapIntensity:0.9 });
+      var cmesh = new THREE.Mesh(cutGeos[ci % 3], cm);
+      cmesh.visible = false; scene.add(cmesh);
+      cuts.push({ m:cmesh, on:false, age:0, life:2, v:new THREE.Vector3(), w:new THREE.Vector3(), seed:Math.random()*6 });
+    }
+    var tmpV = new THREE.Vector3();
+    function emitCut(n){
+      tip.getWorldPosition(tmpV);
+      var made = 0;
+      for (var i = 0; i < cuts.length && made < n; i++){
+        var c = cuts[i]; if (c.on) continue;
+        c.on = true; c.age = 0; c.life = 2.2 + Math.random()*1.2; made++;
+        c.m.visible = true;
+        c.m.position.set(tmpV.x + (Math.random()-0.5)*0.5, tmpV.y + (Math.random()-0.5)*0.3, tmpV.z + (Math.random()-0.5)*0.4);
+        c.m.rotation.set(Math.random()*6, Math.random()*6, Math.random()*6);
+        c.m.scale.setScalar(0.6 + Math.min(S.scale,1.2)*0.5);
+        c.v.set((Math.random()-0.5)*0.6, -0.2 - Math.random()*0.3, (Math.random()-0.5)*0.3);
+        c.w.set((Math.random()-0.5)*2, (Math.random()-0.5)*2, (Math.random()-0.5)*2);
+        c.m.material.opacity = 1;
+      }
+    }
+
+    /* ---------- state, snip and spin ---------- */
+    var S = { scale:0, x:0, y:0, rz:0, ry:0, spin:0, snip:0, prog:0 };
+    var snipping = false;
+    scene3d.snip = function(){
+      if (!hasGsap || snipping) return;
+      snipping = true;
+      var tl = gsap.timeline({ onComplete:function(){ snipping = false; } });
+      tl.to(S, { snip:1, duration:.22, ease:'power3.out' })
+        .to(S, { snip:0, duration:.1, ease:'power3.in' })
+        .call(emitCut, [3])
+        .to(S, { snip:.75, duration:.16, ease:'power3.out' }, '+=0.05')
+        .to(S, { snip:0, duration:.1, ease:'power3.in' })
+        .call(emitCut, [4]);
+    };
+    scene3d.spin = function(){
+      if (!hasGsap || RM) return;
+      gsap.to(S, { spin:S.spin + Math.PI*2, duration:1.6, ease:'power3.inOut', overwrite:'auto' });
+    };
+
+    /* ---------- layout: anchors in the DOM decide where the scissors live ---------- */
+    var anchors = [].slice.call(document.querySelectorAll('[data-stage]'));
+    function resize(){
+      W = window.innerWidth; H = window.innerHeight;
+      renderer.setSize(W, H, false);
+      var aspect = W / H, hh = 4.4;
+      if (aspect * hh < 5.2) hh = 5.2 / aspect;      // keep a minimum horizontal reach on portrait screens
+      var camZ = hh / FOV_TAN;
+      camera.aspect = aspect; camera.position.set(0,0,camZ); camera.updateProjectionMatrix();
+      halfH = hh; halfW = hh * aspect;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    var pointer = { x:0, y:0, sx:0, sy:0 };
+    var heroEl = document.getElementById('top');
+    window.addEventListener('pointermove', function(e){
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -((e.clientY / window.innerHeight) * 2 - 1);
+      if (heroEl) { heroEl.style.setProperty('--gx', pointer.x.toFixed(3)); heroEl.style.setProperty('--gy', (-pointer.y).toFixed(3)); }
+    }, { passive:true });
+
+    var curSec = null, first = true, T = 0, lastY = window.scrollY, sweep = 0;
+
+    function update(dt){
+      T += dt;
+      var y = window.scrollY, docH = Math.max(1, document.documentElement.scrollHeight - H);
+      S.prog = clamp(y / docH, 0, 1);
+      var vel = (y - lastY) / Math.max(dt, 0.001); lastY = y;
+      sweep += (clamp(vel/1400, -1.6, 1.6) - sweep) * (1 - Math.exp(-dt*4));
+      pointer.sx += (pointer.x - pointer.sx) * (1 - Math.exp(-dt*5));
+      pointer.sy += (pointer.y - pointer.sy) * (1 - Math.exp(-dt*5));
+
+      // strands
+      U.uTime.value = T; U.uSweep.value = sweep;
+      U.uMouse.value.set(pointer.sx * 1.2, pointer.sy * 0.8);
+      hair.position.y = S.prog * 16;
+      hair.position.x = -pointer.sx * 0.3;
+      hair.rotation.z = Math.sin(S.prog * 3.0) * 0.05;
+
+      // choose anchor nearest to the viewport centre
+      var best = null, bestR = null, bd = 1e9;
+      for (var i = 0; i < anchors.length; i++){
+        var r = anchors[i].getBoundingClientRect();
+        if (r.width < 10 || r.height < 10) continue;
+        var d = Math.abs(r.top + r.height/2 - H*0.5);
+        if (d < bd){ bd = d; best = anchors[i]; bestR = r; }
+      }
+      var tScale = 0, tx = S.x, ty = S.y, trz = S.rz, try_ = S.ry;
+      if (best){
+        var sec = best.getAttribute('data-sec');
+        if (curSec === null) curSec = sec;
+        else if (sec !== curSec){ curSec = sec; scene3d.snip(); scene3d.spin(); }
+        var wpp = (2*halfH) / H;
+        var fit = W < 760 ? 1 : (parseFloat(best.getAttribute('data-fit')) || 1);
+        tScale = Math.min(Math.min(bestR.width*wpp/4.4, bestR.height*wpp/5.6) * fit, 1.6);
+        var t0 = clamp((bd - 0.40*H) / (0.22*H), 0, 1);
+        tScale *= 1 - t0*t0*(3 - 2*t0);
+        var cx = bestR.left + bestR.width/2, cy = clamp(bestR.top + bestR.height/2, -0.2*H, 1.2*H);
+        tx = (cx/W - 0.5) * 2 * halfW; ty = -(cy/H - 0.5) * 2 * halfH;
+        trz = parseFloat(best.getAttribute('data-rz')) || 0;
+        try_ = parseFloat(best.getAttribute('data-ry')) || 0;
+      }
+      var k = first ? 1 : 1 - Math.exp(-dt*4.5);
+      if (first && best) { first = false; S.scale = 0; }
+      S.x += (tx - S.x) * k; S.y += (ty - S.y) * k;
+      S.rz += (trz - S.rz) * k; S.ry += (try_ - S.ry) * k;
+      S.scale += (tScale - S.scale) * (1 - Math.exp(-dt*4));
+
+      scis.visible = S.scale > 0.02;
+      scis.scale.setScalar(Math.max(S.scale, 0.0001));
+      scis.position.set(S.x, S.y + Math.sin(T*0.8)*0.12*S.scale, 0);
+      scis.rotation.z = S.rz + pointer.sx * 0.08 + Math.sin(T*0.6)*0.03;
+      scis.rotation.y = S.ry + S.spin + pointer.sx * 0.35 + Math.sin(S.prog*12)*0.15;
+      scis.rotation.x = pointer.sy * 0.2 + Math.sin(T*0.5)*0.05;
+
+      // gentle cutting motion + snip override
+      var idle = 0.035 + 0.075 * (0.5 + 0.5*Math.sin(T*0.9));
+      var th = idle + (0.30 - idle) * S.snip;
+      halfA.rotation.z = -th;
+      halfB.rotation.z = th;
+
+      key.position.set(S.x + pointer.sx*halfW*0.6, S.y + pointer.sy*halfH*0.6 + 2, 7);
+
+      // cut strands
+      for (var c = 0; c < cuts.length; c++){
+        var s = cuts[c]; if (!s.on) continue;
+        s.age += dt;
+        if (s.age >= s.life){ s.on = false; s.m.visible = false; continue; }
+        s.v.y = Math.max(s.v.y - 1.2*dt, -1.1);
+        s.v.x += Math.sin(s.age*3 + s.seed) * 0.4 * dt;
+        s.m.position.addScaledVector(s.v, dt);
+        s.m.rotation.x += s.w.x*dt; s.m.rotation.y += s.w.y*dt; s.m.rotation.z += s.w.z*dt;
+        var f = clamp((s.age - s.life*0.45) / (s.life*0.55), 0, 1);
+        s.m.material.opacity = 1 - f*f*(3 - 2*f);
+      }
+    }
+
+    /* ---------- render loop (paused while the tab is hidden) ---------- */
+    var raf = 0, last = 0, running = false;
+    function frame(now){
+      raf = requestAnimationFrame(frame);
+      var dt = Math.min((now - last)/1000, 0.05); last = now;
+      update(dt);
+      renderer.render(scene, camera);
+    }
+    function start(){ if (running) return; running = true; last = performance.now(); raf = requestAnimationFrame(frame); }
+    function stop(){ running = false; cancelAnimationFrame(raf); }
+    document.addEventListener('visibilitychange', function(){ if (document.hidden) stop(); else start(); });
+    if (!document.hidden) start();
+  }
+
+  /* ==================================================================
+     PAGE CHOREOGRAPHY (GSAP + ScrollTrigger)
+  ================================================================== */
+  if (hasGsap && !RM) {
+    gsap.from('.nav', { y:-30, opacity:0, delay:.1 });
+    gsap.from('.hero .line', { yPercent:110, duration:1.2, stagger:.15, delay:.15 });
+    gsap.from('.hero [data-in]', { y:24, opacity:0, stagger:.12, delay:.75 });
+
+    gsap.utils.toArray('[data-reveal]').forEach(function(el){
+      gsap.from(el, { y:36, opacity:0, scrollTrigger:{ trigger:el, start:'top 90%', once:true } });
+    });
+    gsap.utils.toArray('.point').forEach(function(el, i){
+      gsap.from(el.querySelector('.point-no'), { x:-24, opacity:0, delay:.1, scrollTrigger:{ trigger:el, start:'top 90%', once:true } });
+    });
+
+    gsap.set('.card', { opacity:0, y:44 });
+    ScrollTrigger.batch('.card', {
+      start:'top 92%', once:true,
+      onEnter:function(els){
+        gsap.to(els, { y:0, opacity:1, stagger:.12, duration:.9, overwrite:true, clearProps:'transform,opacity' });
+        scene3d.snip();
+      }
+    });
+  }
+  if (hasGsap) {
+    var fontsReady = document.fonts && document.fonts.ready;
+    if (fontsReady) fontsReady.then(function(){ ScrollTrigger.refresh(); });
+  }
+
+  /* ==================================================================
+     UI: nav, card pointer glow, open/closed status
+  ================================================================== */
+  var nav = document.getElementById('nav');
+  var menuBtn = document.getElementById('menuBtn');
+  function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+  menuBtn.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  [].forEach.call(document.querySelectorAll('#navLinks a'), function(a){
+    a.addEventListener('click', function(){ nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); });
+  });
+
+  document.addEventListener('pointermove', function(e){
+    var card = e.target.closest ? e.target.closest('.card') : null;
+    if (!card) return;
+    var r = card.getBoundingClientRect();
+    card.style.setProperty('--px', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--py', (e.clientY - r.top) + 'px');
+  }, { passive:true });
+
+  /* ==================================================================
+     SALON TOOLS: live hours, smart booking, first-visit offer
+     (all times are read in India time, Asia/Kolkata)
+  ================================================================== */
+  (function salonTools(){
+    var WA = 'https://wa.me/919582078705';
+    var DOW  = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    var DOWS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    var MON  = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var MONS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var FIRST_H = 10, LAST_H = 19;           // hourly slots 10 AM … 7 PM (salon closes at 8 PM)
+    var SERVICES = [
+      { id:'hair',   name:'Haircuts & Styling',          dur:'45 min',          msg:'45 min' },
+      { id:'colour', name:'Global Colour & Balayage',    dur:'2 hrs',           msg:'2 hrs' },
+      { id:'spa',    name:'Hair Spa & Keratin',          dur:'1.5 hrs',         msg:'1.5 hrs' },
+      { id:'bridal', name:'Bridal & Party Makeup',       dur:'By consultation', msg:'by consultation' },
+      { id:'skin',   name:'Facials & Skin Care',         dur:'1 hr',            msg:'1 hr' },
+      { id:'groom',  name:'Grooming for Men',            dur:'30 min',          msg:'30 min' }
+    ];
+
+    function $(id){ return document.getElementById(id); }
+    function pad(n){ return n < 10 ? '0' + n : '' + n; }
+    function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function hourLabel(h){ var h12 = h > 12 ? h - 12 : h; return h12 + ':00 ' + (h >= 12 ? 'PM' : 'AM'); }
+    function hourShort(h){ var h12 = h > 12 ? h - 12 : h; return h12 + ' ' + (h >= 12 ? 'PM' : 'AM'); }
+
+    function istNow(){
+      var o = { y:0, m:1, d:1, mins:0 };
+      try {
+        var parts = new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Kolkata', year:'numeric', month:'numeric', day:'numeric', hour:'numeric', minute:'numeric', hour12:false }).formatToParts(new Date());
+        var h = 0, mi = 0;
+        parts.forEach(function(p){
+          if (p.type === 'year') o.y = parseInt(p.value,10);
+          if (p.type === 'month') o.m = parseInt(p.value,10);
+          if (p.type === 'day') o.d = parseInt(p.value,10);
+          if (p.type === 'hour') h = parseInt(p.value,10) % 24;
+          if (p.type === 'minute') mi = parseInt(p.value,10);
+        });
+        o.mins = h*60 + mi;
+      } catch (e) {
+        var n = new Date(); o.y = n.getFullYear(); o.m = n.getMonth() + 1; o.d = n.getDate(); o.mins = n.getHours()*60 + n.getMinutes();
+      }
+      o.key = o.y + '-' + pad(o.m) + '-' + pad(o.d);
+      o.dow = new Date(Date.UTC(o.y, o.m - 1, o.d)).getUTCDay();
+      return o;
+    }
+    function remaining(now){
+      var out = [];
+      if (now.dow === 2) return out;
+      for (var h = FIRST_H; h <= LAST_H; h++) if (h*60 > now.mins) out.push(h);
+      return out;
+    }
+
+    /* ---------- live status + today's remaining slots (Visit section) ---------- */
+    var statusEl = $('status'), statusTxt = $('statusText'), chipsEl = $('slotChips');
+    function refreshTrust(now){
+      if (statusEl && statusTxt){
+        var msg, closed = false;
+        if (now.dow === 2){ msg = 'Closed today · reopens Wednesday, 10 AM'; closed = true; }
+        else if (now.mins >= 600 && now.mins < 1200){ msg = 'Open now · until 8 PM'; }
+        else if (now.mins < 600){ msg = 'Closed now · opens today at 10 AM'; closed = true; }
+        else if (now.dow === 1){ msg = 'Closed now · reopens Wednesday, 10 AM'; closed = true; }
+        else { msg = 'Closed now · opens tomorrow at 10 AM'; closed = true; }
+        statusTxt.textContent = msg;
+        statusEl.classList.toggle('closed', closed);
+      }
+      if (chipsEl){
+        var hrs = remaining(now);
+        if (now.dow === 2) chipsEl.innerHTML = '<span class="chips-empty">Closed today. We reopen on Wednesday.</span>';
+        else if (!hrs.length) chipsEl.innerHTML = '<span class="chips-empty">No more slots today. Pick another day in the booking form.</span>';
+        else chipsEl.innerHTML = hrs.map(function(h){
+          return '<button type="button" class="slot-chip" data-hour="' + h + '" aria-label="Book today at ' + hourLabel(h) + '">' + hourShort(h) + '</button>';
+        }).join('');
+      }
+    }
+
+    /* ---------- smart booking ---------- */
+    var form = $('bookForm');
+    var sel = { service:null, date:null, time:null };
+    var dateInfo = {}, builtFor = null;
+    var svcWrap, dateWrap, timeWrap, summary, nameIn, phoneIn, timeNote;
+
+    function selectRadio(id){
+      var el = $(id);
+      if (el && !el.disabled){ el.checked = true; el.dispatchEvent(new Event('change', { bubbles:true })); }
+    }
+    function findSvc(id){ for (var i = 0; i < SERVICES.length; i++) if (SERVICES[i].id === id) return SERVICES[i]; return null; }
+
+    function buildServices(){
+      svcWrap.innerHTML = SERVICES.map(function(s){
+        return '<input class="sr" type="radio" name="service" id="svc-' + s.id + '" value="' + s.id + '">' +
+               '<label class="opt" for="svc-' + s.id + '"><span class="opt-name">' + esc(s.name) + '</span><span class="opt-sub">' + esc(s.dur) + '</span></label>';
+      }).join('');
+    }
+    function buildDates(now){
+      builtFor = now.key; dateInfo = {};
+      var html = '', todayHrs = remaining(now).length;
+      for (var i = 0; i < 14; i++){
+        var dt = new Date(Date.UTC(now.y, now.m - 1, now.d + i));
+        var key = dt.getUTCFullYear() + '-' + pad(dt.getUTCMonth() + 1) + '-' + pad(dt.getUTCDate());
+        var dow = dt.getUTCDay(), closed = dow === 2;
+        var ended = (i === 0 && !closed && todayHrs === 0);
+        var off = closed || ended;
+        var sub = closed ? 'Closed' : (ended ? 'Ended' : MONS[dt.getUTCMonth()]);
+        dateInfo[key] = { dow:dow, day:dt.getUTCDate(), mon:dt.getUTCMonth(), year:dt.getUTCFullYear() };
+        html += '<input class="sr" type="radio" name="date" id="date-' + key + '" value="' + key + '"' + (off ? ' disabled' : '') + (sel.date === key && !off ? ' checked' : '') + '>' +
+                '<label class="opt opt--date" for="date-' + key + '"><span class="dow">' + DOWS[dow] + '</span><span class="dnum">' + dt.getUTCDate() + '</span><span class="opt-sub">' + sub + '</span></label>';
+      }
+      dateWrap.innerHTML = html;
+      if (sel.date){ var cur = $('date-' + sel.date); if (!cur || cur.disabled) sel.date = null; }
+    }
+    function buildSlots(){
+      var html = '';
+      for (var h = FIRST_H; h <= LAST_H; h++){
+        html += '<input class="sr" type="radio" name="time" id="time-' + h + '" value="' + h + '" disabled>' +
+                '<label class="opt opt--time" for="time-' + h + '">' + hourLabel(h) + '</label>';
+      }
+      timeWrap.innerHTML = html;
+    }
+    function updateSlots(now){
+      for (var h = FIRST_H; h <= LAST_H; h++){
+        var inp = $('time-' + h); if (!inp) continue;
+        var dis = !sel.date || (sel.date === now.key && h*60 <= now.mins);
+        inp.disabled = dis;
+        if (dis && inp.checked){ inp.checked = false; sel.time = null; }
+      }
+      if (timeNote) timeNote.hidden = !!sel.date;
+    }
+    function updateSummary(){
+      var parts = [], s = findSvc(sel.service);
+      if (s) parts.push(s.name);
+      if (sel.date && dateInfo[sel.date]){ var di = dateInfo[sel.date]; parts.push(DOWS[di.dow] + ' ' + di.day + ' ' + MONS[di.mon]); }
+      if (sel.time !== null) parts.push(hourLabel(sel.time));
+      summary.innerHTML = parts.length ? '<strong>Your selection:</strong> ' + esc(parts.join(' · ')) : 'Your selection will appear here.';
+    }
+    function setHint(id, msg){ var h = $(id); if (!h) return; if (msg){ h.textContent = msg; h.hidden = false; } else { h.textContent = ''; h.hidden = true; } }
+    function normPhone(v){
+      var d = String(v).replace(/\D/g,'');
+      if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2);
+      if (d.length === 11 && d.charAt(0) === '0') d = d.slice(1);
+      return /^[6-9]\d{9}$/.test(d) ? d : null;
+    }
+
+    if (form){
+      svcWrap = $('svcOpts'); dateWrap = $('dateOpts'); timeWrap = $('timeOpts');
+      summary = $('summary'); nameIn = $('bkName'); phoneIn = $('bkPhone'); timeNote = $('timeNote');
+      var now0 = istNow();
+      buildServices(); buildDates(now0); buildSlots(); updateSlots(now0); updateSummary();
+
+      form.addEventListener('change', function(e){
+        var t = e.target; if (!t || !t.name) return;
+        if (t.name === 'service'){ sel.service = t.value; setHint('hintService',''); }
+        else if (t.name === 'date'){ sel.date = t.value; sel.time = null; setHint('hintDate',''); updateSlots(istNow()); }
+        else if (t.name === 'time'){ sel.time = parseInt(t.value,10); setHint('hintTime',''); }
+        updateSummary();
+      });
+      nameIn.addEventListener('input', function(){ if (nameIn.value.trim().length >= 2){ setHint('hintName',''); nameIn.removeAttribute('aria-invalid'); } });
+      phoneIn.addEventListener('input', function(){ if (normPhone(phoneIn.value)){ setHint('hintPhone',''); phoneIn.removeAttribute('aria-invalid'); } });
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        var first = null;
+        function bad(hintId, msg, el){ setHint(hintId, msg); if (!first) first = el; }
+        var name = nameIn.value.trim(), phone = normPhone(phoneIn.value);
+        ['hintService','hintDate','hintTime','hintName','hintPhone'].forEach(function(id){ setHint(id,''); });
+        nameIn.removeAttribute('aria-invalid'); phoneIn.removeAttribute('aria-invalid');
+
+        if (!sel.service) bad('hintService', 'Please choose a service to continue.', $('stepService'));
+        if (!sel.date)    bad('hintDate', 'Please pick a day. Tuesdays are closed.', $('stepDate'));
+        if (sel.time === null) bad('hintTime', sel.date ? 'Please pick a time slot.' : 'Pick a day first, then a time slot.', $('stepTime'));
+        if (name.length < 2){ nameIn.setAttribute('aria-invalid','true'); bad('hintName', 'Please tell us your name.', nameIn); }
+        if (!phone){ phoneIn.setAttribute('aria-invalid','true'); bad('hintPhone', 'Please enter a 10-digit mobile number.', phoneIn); }
+
+        if (first){
+          first.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block:'center' });
+          if (first.focus && (first === nameIn || first === phoneIn)) first.focus({ preventScroll:true });
+          return;
+        }
+        var svc = findSvc(sel.service), di = dateInfo[sel.date];
+        var lines = [
+          'Hello Laa Bella! I would like to book an appointment.',
+          '',
+          'Service: ' + svc.name + ' (' + svc.msg + ')',
+          'Date: ' + DOW[di.dow] + ', ' + di.day + ' ' + MON[di.mon] + ' ' + di.year,
+          'Time: ' + hourLabel(sel.time),
+          'Name: ' + name,
+          'Phone: +91 ' + phone.slice(0,5) + ' ' + phone.slice(5),
+          '',
+          'Please confirm my slot. Thank you!'
+        ];
+        var url = WA + '?text=' + encodeURIComponent(lines.join('\n'));
+        var w = window.open(url, '_blank');
+        if (w){ try { w.opener = null; } catch (err) {} } else { window.location.href = url; }
+      });
+
+      // Book buttons that carry a service (e.g. the bridal trial)
+      [].forEach.call(document.querySelectorAll('[data-book-service]'), function(a){
+        a.addEventListener('click', function(){ selectRadio('svc-' + a.getAttribute('data-book-service')); });
+      });
+    }
+
+    // Today's slot chips jump into the booking form with today + that time selected
+    if (chipsEl){
+      chipsEl.addEventListener('click', function(e){
+        var b = e.target.closest ? e.target.closest('.slot-chip') : null;
+        if (!b || !form) return;
+        var now = istNow();
+        if (now.key !== builtFor) buildDates(now);
+        selectRadio('date-' + now.key);
+        selectRadio('time-' + b.getAttribute('data-hour'));
+        $('book').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block:'start' });
+      });
+    }
+
+    function tick(){
+      var now = istNow();
+      if (form){
+        if (now.key !== builtFor) buildDates(now);
+        updateSlots(now); updateSummary();
+      }
+      refreshTrust(now);
+    }
+    tick();
+    setInterval(function(){ if (!document.hidden) tick(); }, 60000);
+    document.addEventListener('visibilitychange', function(){ if (!document.hidden) tick(); });
+
+    /* ---------- first-visit offer: copy code ---------- */
+    var copyBtn = $('copyBtn'), copyLabel = $('copyLabel'), copyNote = $('copyNote'), codeEl = $('offerCode');
+    function copyText(t){
+      if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+      return new Promise(function(resolve, reject){
+        var ta = document.createElement('textarea');
+        ta.value = t; ta.setAttribute('readonly',''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy') ? resolve() : reject(); } catch (err) { reject(err); }
+        document.body.removeChild(ta);
+      });
+    }
+    if (copyBtn && codeEl){
+      var copyTimer = 0;
+      copyBtn.addEventListener('click', function(){
+        copyText(codeEl.textContent.trim()).then(function(){
+          copyLabel.textContent = 'Copied'; copyNote.textContent = 'Code copied. Mention it when you book.';
+        }, function(){
+          copyLabel.textContent = 'Copy code'; copyNote.textContent = 'Could not copy. Please select the code and copy it manually.';
+        });
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(function(){ copyLabel.textContent = 'Copy code'; copyNote.textContent = ''; }, 2600);
+      });
+    }
+  })();
+})();
+</script>
+</body>
+</html>
