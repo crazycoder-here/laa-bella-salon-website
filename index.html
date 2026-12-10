@@ -10,6 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js">
+<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js">
+<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HairSalon","name":"Laa Bella Unisex Salon","telephone":"+919582078705","address":{"@type":"PostalAddress","streetAddress":"Shop No. 4, Asia House, KG Marg, Connaught Place","addressLocality":"New Delhi","postalCode":"110001","addressCountry":"IN"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"20:00"}]}
 </script>
@@ -87,7 +90,7 @@ h3{font-size:1.5rem;line-height:1.2;font-weight:400}
 .btn svg{width:18px;height:18px;flex:none}
 .btn--primary{background:var(--copper-fill);color:var(--bg-deep)}
 .btn--primary:hover{background:var(--copper-hi);transform:translateY(-2px)}
-.btn--ghost{border-color:rgba(244,236,220,.38);color:var(--ivory);background:rgba(3,23,18,.35)}
+.btn--ghost{border-color:rgba(244,236,220,.38);color:var(--ivory);background:rgba(3,23,18,.62)}
 .btn--ghost:hover{border-color:var(--copper-hi);color:var(--copper-hi);transform:translateY(-2px)}
 .btn--lg{padding:18px var(--s-5);min-height:60px;font-size:1.05rem}
 .ico{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -119,22 +122,25 @@ h3{font-size:1.5rem;line-height:1.2;font-weight:400}
 .line{display:block}
 .stage{display:block;position:relative;width:100%}
 .stage--hero{height:clamp(240px,44vh,460px)}
-.stage::before,.stage::after{content:"";position:absolute;pointer-events:none;transition:transform var(--t) var(--ease)}
-.stage--hero::before{left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(227,154,98,.5),transparent);transform:translateY(calc(var(--gy,0) * 14px))}
-.stage--hero::after{top:0;bottom:0;left:50%;width:1px;background:linear-gradient(180deg,transparent,rgba(227,154,98,.35),transparent);transform:translateX(calc(var(--gx,0) * 14px))}
-.hero-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--s-4)}
-.chip{display:inline-flex;align-items:center;min-height:48px;padding:0 var(--s-4);border:1px solid var(--line);border-radius:var(--r);font-size:.8rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--copper-hi);background:rgba(3,23,18,.55)}
+/* soft halo only — no boxes, no crosshair lines */
+.stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(closest-side,rgba(214,131,74,.14),rgba(214,131,74,.05) 55%,rgba(214,131,74,0) 78%)}
+/* elegant line-art scissors shown the instant the page loads, crossfaded out once the 3D scene is ready */
+.hero-fallback{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:1;animation:heroIn 1s var(--ease) .05s both;transition:opacity .7s var(--ease)}
+.hero-fallback.is-gone{opacity:0!important;animation:none}
+.hero-fallback svg{height:min(82%,380px);width:auto;aspect-ratio:1;filter:drop-shadow(0 22px 30px rgba(2,14,11,.55))}
+@keyframes heroIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+.hero-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--s-4);margin-top:clamp(28px,5vh,56px)}
+.chip{display:inline-flex;align-items:center;min-height:48px;padding:0 var(--s-4);border:1px solid var(--line);border-radius:var(--r);font-size:.8rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--copper-hi);background:rgba(3,23,18,.78)}
 .hero-meta{margin-top:var(--s-5);display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s-2) var(--s-5);font-size:.85rem;color:var(--ivory-dim);text-shadow:0 1px 12px rgba(3,23,18,.9)}
 
 /* ===== SERVICES ===== */
-.svc-grid{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:var(--s-7);align-items:start}
-.svc-side{position:sticky;top:104px}
-.stage--svc{height:clamp(260px,46vh,440px);margin-top:var(--s-5)}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s-4)}
+.svc-top{display:grid;grid-template-columns:1fr minmax(260px,400px);gap:var(--s-6);align-items:center;margin-bottom:var(--s-6)}
+.stage--svc{height:clamp(200px,28vh,300px)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-4)}
 .card{
-  position:relative;overflow:hidden;min-height:240px;
-  display:flex;flex-direction:column;justify-content:space-between;gap:var(--s-5);
-  padding:var(--s-5);background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;gap:var(--s-4);
+  padding:var(--s-4) var(--s-4) var(--s-5);background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r);
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
   transition:transform var(--t) var(--ease),border-color var(--t) var(--ease);
 }
@@ -142,7 +148,9 @@ h3{font-size:1.5rem;line-height:1.2;font-weight:400}
   background:radial-gradient(260px circle at var(--px,50%) var(--py,50%),rgba(227,154,98,.18),transparent 65%)}
 .card:hover{transform:translateY(-4px);border-color:var(--line)}
 .card:hover::before{opacity:1}
-.card-top{display:flex;align-items:flex-start;justify-content:space-between;color:var(--copper-hi)}
+.card-top{display:flex;align-items:center;justify-content:space-between;color:var(--copper-hi)}
+.card-ico{display:grid;place-items:center;width:46px;height:46px;flex:none;border:1px solid var(--line);border-radius:var(--r);background:rgba(3,23,18,.5);color:var(--copper-hi)}
+.card-ico .ico{width:24px;height:24px}
 .card-no{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--ivory-dim)}
 .card h3{margin-bottom:var(--s-2)}
 .card p{color:var(--ivory-dim);font-size:.975rem}
@@ -198,7 +206,7 @@ footer{border-top:1px solid var(--line-soft);padding:var(--s-7) 0 var(--s-5);bac
 .offer-card h2{font-size:clamp(1.9rem,3.6vw,2.8rem)}
 .offer-card .lead{margin-top:var(--s-3)}
 .code-label{font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--copper-hi);margin-bottom:var(--s-2)}
-.code-box{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);padding:var(--s-3) var(--s-3) var(--s-3) var(--s-4);border:1px dashed var(--copper-hi);border-radius:var(--r);background:rgba(3,23,18,.55)}
+.code-box{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);padding:var(--s-3) var(--s-3) var(--s-3) var(--s-4);border:1px dashed var(--copper-hi);border-radius:var(--r);background:rgba(3,23,18,.82)}
 .code-box code{font-family:var(--serif);font-variation-settings:"opsz" 144;font-size:clamp(1.25rem,2.8vw,1.7rem);font-weight:400;letter-spacing:.08em;color:var(--ivory);overflow-wrap:anywhere}
 .code-box .btn{min-height:44px;padding:12px var(--s-3);flex:none}
 .offer-claim{margin-top:var(--s-3);width:100%}
@@ -219,7 +227,7 @@ footer{border-top:1px solid var(--line-soft);padding:var(--s-7) 0 var(--s-5);bac
 .opts--date{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
 .opts--time{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.opt{display:flex;flex-direction:column;gap:2px;min-height:48px;padding:var(--s-3);border:1px solid var(--line-soft);border-radius:var(--r);background:rgba(3,23,18,.4);cursor:pointer;transition:border-color var(--t) var(--ease),background-color var(--t) var(--ease),transform var(--t) var(--ease)}
+.opt{display:flex;flex-direction:column;gap:2px;min-height:48px;padding:var(--s-3);border:1px solid var(--line-soft);border-radius:var(--r);background:rgba(3,23,18,.68);cursor:pointer;transition:border-color var(--t) var(--ease),background-color var(--t) var(--ease),transform var(--t) var(--ease)}
 .opt:hover{border-color:var(--line)}
 .sr:checked + .opt{border-color:var(--copper-hi);background:rgba(214,131,74,.14)}
 .sr:focus-visible + .opt{outline:2px solid var(--copper-hi);outline-offset:2px}
@@ -237,7 +245,7 @@ footer{border-top:1px solid var(--line-soft);padding:var(--s-7) 0 var(--s-5);bac
 .hint{margin-top:var(--s-3);font-size:.875rem;color:var(--copper-hi)}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3)}
 .field label{display:block;margin-bottom:var(--s-2);font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--copper-hi)}
-.field input{width:100%;min-height:52px;padding:14px var(--s-3);font:inherit;font-size:1rem;color:var(--ivory);background:rgba(3,23,18,.55);border:1px solid var(--line-soft);border-radius:var(--r);transition:border-color var(--t) var(--ease)}
+.field input{width:100%;min-height:52px;padding:14px var(--s-3);font:inherit;font-size:1rem;color:var(--ivory);background:rgba(3,23,18,.82);border:1px solid var(--line-soft);border-radius:var(--r);transition:border-color var(--t) var(--ease)}
 .field input::placeholder{color:rgba(205,198,178,.55)}
 .field input:focus{outline:none;border-color:var(--copper-hi);box-shadow:0 0 0 1px var(--copper-hi)}
 .field input[aria-invalid="true"]{border-color:var(--copper-hi)}
@@ -253,13 +261,14 @@ footer{border-top:1px solid var(--line-soft);padding:var(--s-7) 0 var(--s-5);bac
 .trust .status{margin-top:var(--s-3)}
 .trust-label{margin-bottom:var(--s-3);font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--copper-hi)}
 .chips{display:flex;flex-wrap:wrap;gap:var(--s-2)}
-.slot-chip{min-height:40px;padding:0 var(--s-3);font:600 .85rem var(--sans);color:var(--ivory);background:rgba(3,23,18,.45);border:1px solid var(--line);border-radius:var(--r);cursor:pointer;transition:border-color var(--t) var(--ease),color var(--t) var(--ease),transform var(--t) var(--ease)}
+.slot-chip{min-height:40px;padding:0 var(--s-3);font:600 .85rem var(--sans);color:var(--ivory);background:rgba(3,23,18,.72);border:1px solid var(--line);border-radius:var(--r);cursor:pointer;transition:border-color var(--t) var(--ease),color var(--t) var(--ease),transform var(--t) var(--ease)}
 .slot-chip:hover{border-color:var(--copper-hi);color:var(--copper-hi);transform:translateY(-2px)}
 .chips-empty{color:var(--ivory-dim);font-size:.95rem}
 
 @media (max-width:1023px){
   .trust{grid-template-columns:1fr;gap:var(--s-4)}
   .trust .btn{width:100%}
+  .cards{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:899px){
   .offer-card{grid-template-columns:1fr;gap:var(--s-4);padding:var(--s-5)}
@@ -285,11 +294,9 @@ footer{border-top:1px solid var(--line-soft);padding:var(--s-7) 0 var(--s-5);bac
 }
 @media (max-width:899px){
   .section-pad{padding-block:var(--s-7)}
-  .svc-grid{grid-template-columns:1fr;gap:var(--s-5)}
-  .svc-side{position:static}
-  .stage--svc{height:220px;margin-top:var(--s-4)}
+  .svc-top{grid-template-columns:1fr;gap:var(--s-4);margin-bottom:var(--s-5)}
+  .stage--svc{display:none}
   .cards{grid-template-columns:1fr;gap:var(--s-3)}
-  .card{min-height:0}
   .stage--m{display:block;height:200px}
   .bridal-top{grid-template-columns:1fr;gap:var(--s-4)}
   .stage--bridal{height:230px}
@@ -327,6 +334,7 @@ footer{border-top:1px solid var(--line-soft);padding:var(--s-7) 0 var(--s-5);bac
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{transition-duration:.01s !important}
+  .hero-fallback{animation:none}
 }
 </style>
 </head>
@@ -357,7 +365,7 @@ footer{border-top:1px solid var(--line-soft);padding:var(--s-7) 0 var(--s-5);bac
     <div class="wrap">
       <h1>
         <span class="mask"><span class="line">Look Good.</span></span>
-        <span class="stage stage--hero" data-stage data-sec="0" data-rz="-0.5" data-ry="0.35" data-fit="1.12" aria-hidden="true"></span>
+        <span class="stage stage--hero" data-stage data-sec="0" data-rz="-0.5" data-ry="0.35" data-fit="1.12" aria-hidden="true"><span class="hero-fallback" id="heroFallback"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(28.6 50 50)" fill="none" stroke="#e39a62" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="36" cy="72" r="9.5"/><circle cx="64" cy="72" r="9.5"/><path d="M43.5 64.5 L50 57 L66 15"/><path d="M56.5 64.5 L50 57 L34 15"/><circle cx="50" cy="57" r="3" fill="#e39a62" stroke="none"/></g></svg></span></span>
         <span class="mask"><span class="line">Feel <em>Confident.</em></span></span>
       </h1>
       <div class="hero-row" data-in>
@@ -404,25 +412,27 @@ footer{border-top:1px solid var(--line-soft);padding:var(--s-7) 0 var(--s-5);bac
 
   <!-- 2. SERVICES -->
   <section id="services" class="section-pad">
-    <div class="wrap svc-grid">
-      <div class="svc-side">
-        <div class="eyebrow" data-reveal>Services</div>
-        <h2 data-reveal>Six ways we look <em>after you</em></h2>
-        <p class="lead" style="margin-top:var(--s-4)" data-reveal>Whether you came in for a trim, a colour, a glow or a wedding, it is all done under one roof at Connaught Place.</p>
+    <div class="wrap">
+      <div class="svc-top">
+        <div class="svc-intro">
+          <div class="eyebrow" data-reveal>Services</div>
+          <h2 data-reveal>Six ways we look <em>after you</em></h2>
+          <p class="lead" style="margin-top:var(--s-4)" data-reveal>Whether you came in for a trim, a colour, a glow or a wedding, it is all done under one roof at Connaught Place.</p>
+        </div>
         <div class="stage stage--svc" data-stage data-sec="1" data-rz="0.42" data-ry="-0.5" aria-hidden="true"></div>
       </div>
 
       <div class="cards">
         <article class="card">
           <div class="card-top">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v4H3z"/><path d="M5 11v6M8 11v6M11 11v6M14 11v6M17 11v6M20 11v6"/></svg>
+            <span class="card-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88"/><path d="M14.47 14.48L20 20"/><path d="M8.12 8.12L12 12"/></svg></span>
             <span class="card-no">01</span>
           </div>
           <div><h3>Haircuts &amp; Styling</h3><p>Precision cuts and finishing for every length, for women and men.</p></div>
         </article>
         <article class="card">
           <div class="card-top">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-8.5 8.5"/><path d="M9 11.5c-2.5-.5-4.5 1-4.5 3.2 0 1.6-.8 2.7-1.5 3.3 3.2.8 7-.2 7.5-3.5z"/></svg>
+            <span class="card-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7l5.66 5.66a8 8 0 1 1-11.32 0z"/></svg></span>
             <span class="card-no">02</span>
           </div>
           <div><h3>Global Colour &amp; Balayage</h3><p>Full-head colour or hand-painted highlights, chosen to suit your tone.</p></div>
@@ -432,14 +442,14 @@ footer{border-top:1px solid var(--line-soft);padding:var(--s-7) 0 var(--s-5);bac
 
         <article class="card">
           <div class="card-top">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8c3-3 6 3 9 0s6 3 9 0M3 13c3-3 6 3 9 0s6 3 9 0M3 18c3-3 6 3 9 0s6 3 9 0"/></svg>
+            <span class="card-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8c3-3 6 3 9 0s6 3 9 0M3 13c3-3 6 3 9 0s6 3 9 0M3 18c3-3 6 3 9 0s6 3 9 0"/></svg></span>
             <span class="card-no">03</span>
           </div>
           <div><h3>Hair Spa &amp; Keratin</h3><p>Deep conditioning and smoothing treatments for dry, frizzy or tired hair.</p></div>
         </article>
         <article class="card">
           <div class="card-top">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5L17 6.5 12 10 7 6.5z"/><circle cx="12" cy="15" r="5"/></svg>
+            <span class="card-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5h8l4.5 6L12 20.5 3.5 9.5z"/><path d="M3.5 9.5h17"/><path d="M8 3.5L6.5 9.5 12 20.5 17.5 9.5 16 3.5"/></svg></span>
             <span class="card-no">04</span>
           </div>
           <div><h3>Bridal &amp; Party Makeup</h3><p>Makeup and hair for the wedding day, and for every occasion around it.</p></div>
@@ -449,14 +459,14 @@ footer{border-top:1px solid var(--line-soft);padding:var(--s-7) 0 var(--s-5);bac
 
         <article class="card">
           <div class="card-top">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/><path d="M5 19c3-4 6-7 10-9"/></svg>
+            <span class="card-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="12" r="7.5"/><path d="M8.5 11h.01M13.5 11h.01"/><path d="M8.8 14.6c.7.9 1.5 1.3 2.2 1.3s1.5-.4 2.2-1.3"/><path d="M19.6 2.6l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"/></svg></span>
             <span class="card-no">05</span>
           </div>
           <div><h3>Facials &amp; Skin Care</h3><p>Cleansing, glow and skin-care treatments matched to your skin.</p></div>
         </article>
         <article class="card">
           <div class="card-top">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="14" height="5" rx="1"/><path d="M17 10.5h4"/><path d="M6 13v3M10 13v3M14 13v3"/></svg>
+            <span class="card-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.5" width="16" height="3.4" rx="1.2"/><path d="M7 7.9v6.6M10.3 7.9v9M13.7 7.9v9M17 7.9v6.6"/></svg></span>
             <span class="card-no">06</span>
           </div>
           <div><h3>Grooming for Men</h3><p>Haircuts, beard shaping and clean-up for a sharp, easy look.</p></div>
@@ -686,31 +696,38 @@ footer{border-top:1px solid var(--line-soft);padding:var(--s-7) 0 var(--s-5);bac
     (function buildEnv(){
       var pmrem = new THREE.PMREMGenerator(renderer);
       var env = new THREE.Scene();
-      env.add(new THREE.Mesh(new THREE.BoxGeometry(44,44,44), new THREE.MeshBasicMaterial({ color:0x0b3a2d, side:THREE.BackSide })));
+      env.add(new THREE.Mesh(new THREE.BoxGeometry(44,44,44), new THREE.MeshBasicMaterial({ color:0x03130e, side:THREE.BackSide })));
       function panel(w,h,rgb,x,y,z){
         var m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({ side:THREE.DoubleSide }));
         m.material.color.setRGB(rgb[0],rgb[1],rgb[2]);
         m.position.set(x,y,z); m.lookAt(0,0,0); env.add(m);
       }
-      panel(20,3,[7,7,6.4], 0,16,2);          // top strip light
-      panel(3,18,[6,3.2,1.5], -15,2,4);       // copper strip left
-      panel(4,14,[5,5,4.6], 15,3,6);          // soft ivory right
-      panel(14,5,[0.6,2.6,1.9], 0,-4,-16);    // emerald glow behind
-      panel(12,2,[3,2.2,1.6], 0,-14,6);       // warm floor bounce
-      panel(8,8,[2.2,2.2,2.0], 0,4,18);       // front fill
+      panel(26,2.4,[9,9,8.2], 0,15,2);          // bright key strip overhead
+      panel(20,0.9,[11,11,10], 0,5,16);         // crisp front streak — the highlight line on the blades
+      panel(3.2,16,[6,2.9,1.3], -15,2,4);       // copper strip left
+      panel(4.5,14,[5.5,5.5,5], 15,3,6);        // soft ivory right
+      panel(14,5,[0.5,2.6,1.9], 0,-4,-16);      // emerald glow behind
+      panel(12,2.5,[3.4,2.3,1.6], 0,-14,6);     // warm floor bounce
+      panel(8,8,[4.5,4.6,4.8], 0,4,18);         // cool front fill — the silver body of the blades
+      panel(7,7,[0.02,0.02,0.02], 7,9,14);      // dark block — gives the chrome a deep band
+      panel(9,9,[0.02,0.02,0.02], -8,-3,14);    // dark block low-left
+      panel(10,6,[0.02,0.02,0.02], 0,-11,10);   // dark block under the front fill
       scene.environment = pmrem.fromScene(env, 0.02).texture;
       pmrem.dispose();
     })();
 
-    /* lights — copper key follows the pointer for living highlights */
-    scene.add(new THREE.AmbientLight(0xffffff, 0.15));
-    var key = new THREE.PointLight(0xffc89a, 70, 40, 2); key.position.set(3,4,8); scene.add(key);
+    /* lights — cool key follows the pointer for living highlights */
+    scene.add(new THREE.AmbientLight(0xffffff, 0.22));
+    var key = new THREE.PointLight(0xf2f7fa, 62, 40, 2); key.position.set(3,4,8); scene.add(key);
     var rim = new THREE.DirectionalLight(0xbfe8d6, 0.9); rim.position.set(-6,4,-4); scene.add(rim);
 
     /* ---------- materials ---------- */
-    var chrome = new THREE.MeshStandardMaterial({ color:0xe9efec, metalness:1, roughness:0.13, envMapIntensity:1.25 });
-    var satin  = new THREE.MeshStandardMaterial({ color:0xcdd6d2, metalness:1, roughness:0.34, envMapIntensity:1.0 });
-    var copper = new THREE.MeshStandardMaterial({ color:0xc4743a, metalness:1, roughness:0.24, envMapIntensity:1.35 });
+    var chrome = new THREE.MeshPhysicalMaterial({ color:0xffffff, metalness:1, roughness:0.07, envMapIntensity:1.6, clearcoat:0.55, clearcoatRoughness:0.14, transparent:true, opacity:1 });
+    var plate  = new THREE.MeshPhysicalMaterial({ color:0xdfe5e2, metalness:1, roughness:0.15, envMapIntensity:1.3, clearcoat:0.35, clearcoatRoughness:0.2, transparent:true, opacity:1 });
+    var ringCopper = new THREE.MeshStandardMaterial({ color:0xc0713c, metalness:1, roughness:0.3, envMapIntensity:1.1, transparent:true, opacity:1 });
+    var pivotMat = new THREE.MeshStandardMaterial({ color:0x9c6136, metalness:1, roughness:0.4, envMapIntensity:0.9, transparent:true, opacity:1 });
+    var slotMat  = new THREE.MeshStandardMaterial({ color:0x3a1f10, metalness:0.6, roughness:0.55, transparent:true, opacity:1 });
+    var scisMats = [chrome, plate, ringCopper, pivotMat, slotMat];
 
     /* ---------- scissors ---------- */
     function ext(shape, depth, bevel){
@@ -746,15 +763,15 @@ footer{border-top:1px solid var(--line-soft);padding:var(--s-7) 0 var(--s-5);bac
     var gPlate = ext(plateShape, 0.1, 0);
     var gShank = ext(shankShape, 0.056, 0.012);
     var gBoss  = ext(bossShape, 0.066, 0.012);
-    var gRing  = new THREE.TorusGeometry(0.4, 0.07, 22, 72);
+    var gRing  = new THREE.TorusGeometry(0.4, 0.045, 18, 64);
 
     function makeHalf(){
       var g = new THREE.Group();
       g.add(new THREE.Mesh(gBlade, chrome));
-      g.add(new THREE.Mesh(gPlate, satin));
+      g.add(new THREE.Mesh(gPlate, plate));
       g.add(new THREE.Mesh(gShank, chrome));
       g.add(new THREE.Mesh(gBoss, chrome));
-      var ring = new THREE.Mesh(gRing, copper);
+      var ring = new THREE.Mesh(gRing, ringCopper);
       ring.position.set(-0.5,-1.93,0);
       ring.scale.set(0.95,1.25,1);
       g.add(ring);
@@ -766,23 +783,38 @@ footer{border-top:1px solid var(--line-soft);padding:var(--s-7) 0 var(--s-5);bac
     var halfB = makeHalf(); halfB.position.z = -0.045; halfB.scale.x = -1;
     inner.add(halfA, halfB);
 
-    // copper pivot screw
+    // small, subtle pivot screw — sits flush against the blades
     var pivot = new THREE.Group(); inner.add(pivot);
-    var shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,0.34,32), copper); shaft.rotation.x = Math.PI/2; pivot.add(shaft);
+    var shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.055,0.19,24), pivotMat); shaft.rotation.x = Math.PI/2; pivot.add(shaft);
     [-1,1].forEach(function(s){
-      var cap = new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.16,0.04,40), copper);
-      cap.rotation.x = Math.PI/2; cap.position.z = s*0.17; pivot.add(cap);
+      var cap = new THREE.Mesh(new THREE.CylinderGeometry(0.095,0.095,0.03,36), pivotMat);
+      cap.rotation.x = Math.PI/2; cap.position.z = s*0.085; pivot.add(cap);
     });
-    var slot = new THREE.Mesh(new THREE.BoxGeometry(0.24,0.03,0.012), new THREE.MeshStandardMaterial({ color:0x4a2512, metalness:.6, roughness:.5 }));
-    slot.position.z = 0.192; slot.rotation.z = 0.7; pivot.add(slot);
+    var slot = new THREE.Mesh(new THREE.BoxGeometry(0.11,0.018,0.01), slotMat);
+    slot.position.z = 0.1005; slot.rotation.z = 0.7; pivot.add(slot);
 
     var tip = new THREE.Object3D(); tip.position.set(0,3.3,0); inner.add(tip);
     scene.add(scis);
 
+    /* ---------- soft contact shadow so the scissors sit in the space ---------- */
+    var shadow = (function(){
+      var cv = document.createElement('canvas'); cv.width = cv.height = 128;
+      var g2 = cv.getContext('2d');
+      var rg = g2.createRadialGradient(64,64,6,64,64,62);
+      rg.addColorStop(0,'rgba(2,12,9,0.55)');
+      rg.addColorStop(0.5,'rgba(2,12,9,0.24)');
+      rg.addColorStop(1,'rgba(2,12,9,0)');
+      g2.fillStyle = rg; g2.fillRect(0,0,128,128);
+      var tex = new THREE.CanvasTexture(cv);
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(1,1), new THREE.MeshBasicMaterial({ map:tex, transparent:true, depthWrite:false, opacity:0 }));
+      m.visible = false; m.frustumCulled = false; scene.add(m);
+      return m;
+    })();
+
     /* ---------- hair strands (tube geometry, wind in the vertex shader) ---------- */
     var U = { uTime:{ value:0 }, uSweep:{ value:0 }, uMouse:{ value:new THREE.Vector2() } };
-    function strandMat(color, rough, metal){
-      var m = new THREE.MeshStandardMaterial({ color:color, roughness:rough, metalness:metal, envMapIntensity:0.9 });
+    function strandMat(color, rough, metal, op){
+      var m = new THREE.MeshStandardMaterial({ color:color, roughness:rough, metalness:metal, envMapIntensity:0.5, transparent:true, opacity:op, depthWrite:false });
       m.onBeforeCompile = function(sh){
         sh.uniforms.uTime = U.uTime; sh.uniforms.uSweep = U.uSweep; sh.uniforms.uMouse = U.uMouse;
         sh.vertexShader = 'attribute float aSeed;\nuniform float uTime;\nuniform float uSweep;\nuniform vec2 uMouse;\n' +
@@ -802,21 +834,30 @@ footer{border-top:1px solid var(--line-soft);padding:var(--s-7) 0 var(--s-5);bac
       return m;
     }
     var strandMats = [
-      strandMat(0xc8763f, 0.38, 0.35),
-      strandMat(0x8a4a24, 0.45, 0.2),
-      strandMat(0x5e3118, 0.5, 0.15),
-      strandMat(0xd99057, 0.32, 0.4),
-      strandMat(0x3f2012, 0.55, 0.1)
+      strandMat(0xc8763f, 0.38, 0.35, 0.30),
+      strandMat(0x8a4a24, 0.45, 0.2, 0.26),
+      strandMat(0x5e3118, 0.5, 0.15, 0.24),
+      strandMat(0xd99057, 0.32, 0.4, 0.32),
+      strandMat(0x3f2012, 0.55, 0.1, 0.20)
     ];
     var hair = new THREE.Group(); scene.add(hair);
     var narrow = window.innerWidth < 700;
 
     function buildStrands(count, segs){
       for (var i = 0; i < count; i++){
-        var rx = (Math.random()*2 - 1) * 9, ry = 7 - Math.random()*25, rz = -7 + Math.random()*9;
-        var len = 6 + Math.random()*8;
+        /* hair-thin texture strands: biased toward the side margins so they stay
+           clear of headlines, cards and forms; deepest layer behind everything */
+        var rx, edge = Math.random() < 0.8;
+        if (edge){
+          var side = Math.random() < 0.5 ? -1 : 1;
+          rx = side * halfW * (0.62 + Math.random()*0.5);
+        } else {
+          rx = (Math.random()*2 - 1) * halfW * 0.92;
+        }
+        var ry = 7 - Math.random()*25, rz = -9 + Math.random()*6;
+        var len = edge ? 5 + Math.random()*7 : 4 + Math.random()*5;
         var a = -0.4 - Math.random()*0.9;                 // down and to the right
-        if (Math.random() < 0.5) a = Math.PI - a;          // or down and to the left
+        if (edge ? (rx < 0) : (Math.random() < 0.5)) a = Math.PI - a;  // edge strands sweep outward, never across the copy
         var dx = Math.cos(a), dy = Math.sin(a), px = -dy, py = dx;
         var amp = 0.6 + Math.random()*1.0, f1 = 1.2 + Math.random()*1.2, ph = Math.random()*6.28, ph2 = Math.random()*6.28;
         var curlR = 0.35 + Math.random()*0.5, pts = [], n = 12;
@@ -832,17 +873,17 @@ footer{border-top:1px solid var(--line-soft);padding:var(--s-7) 0 var(--s-5);bac
           ));
         }
         var curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.5);
-        var r = 0.014 + Math.random()*0.022;
+        var r = 0.005 + Math.random()*0.009;
         var geo = new THREE.TubeGeometry(curve, segs, r, 5, false);
         var seed = Math.random(), cnt = geo.attributes.position.count, arr = new Float32Array(cnt);
         for (var q = 0; q < cnt; q++) arr[q] = seed;
         geo.setAttribute('aSeed', new THREE.BufferAttribute(arr, 1));
-        var mesh = new THREE.Mesh(geo, strandMats[(Math.random()*strandMats.length)|0]);
+        var matPool = edge ? strandMats : [strandMats[2], strandMats[4]];
+        var mesh = new THREE.Mesh(geo, matPool[(Math.random()*matPool.length)|0]);
         mesh.frustumCulled = false;
         hair.add(mesh);
       }
     }
-    buildStrands(narrow ? 30 : 44, narrow ? 90 : 120);
 
     /* ---------- cut strands that fall and fade after each snip ---------- */
     var cutGeos = [0,1,2].map(function(i){
@@ -850,10 +891,10 @@ footer{border-top:1px solid var(--line-soft);padding:var(--s-7) 0 var(--s-5);bac
       for (var k = 0; k < 6; k++){ var t = k/5; p.push(new THREE.Vector3(Math.sin(t*5+i)*0.12*(1+i*0.3), -t*0.9, Math.cos(t*4+i)*0.08)); }
       return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p), 20, 0.022, 5, false);
     });
-    var cutCols = [0xc8763f, 0x8a4a24, 0xd99057, 0x5e3118];
+    var cutCols = [0x8a5230, 0x5f3319, 0x9a6036, 0x42230f];
     var cuts = [];
     for (var ci = 0; ci < 26; ci++){
-      var cm = new THREE.MeshStandardMaterial({ color:cutCols[ci % 4], roughness:0.4, metalness:0.3, transparent:true, opacity:0, envMapIntensity:0.9 });
+      var cm = new THREE.MeshStandardMaterial({ color:cutCols[ci % 4], roughness:0.7, metalness:0, transparent:true, opacity:0, envMapIntensity:0.15 });
       var cmesh = new THREE.Mesh(cutGeos[ci % 3], cm);
       cmesh.visible = false; scene.add(cmesh);
       cuts.push({ m:cmesh, on:false, age:0, life:2, v:new THREE.Vector3(), w:new THREE.Vector3(), seed:Math.random()*6 });
@@ -876,8 +917,10 @@ footer{border-top:1px solid var(--line-soft);padding:var(--s-7) 0 var(--s-5);bac
     }
 
     /* ---------- state, snip and spin ---------- */
-    var S = { scale:0, x:0, y:0, rz:0, ry:0, spin:0, snip:0, prog:0 };
-    var snipping = false;
+    var S = { scale:0, x:0, y:0, rz:0, ry:0, spin:0, snip:0, prog:0, introP:0 };
+    var snipping = false, introRun = false, lastIe = -1, heroFbGone = false;
+    var heroFb = document.getElementById('heroFallback');
+    var navEl = document.getElementById('nav');
     scene3d.snip = function(){
       if (!hasGsap || snipping) return;
       snipping = true;
@@ -907,13 +950,12 @@ footer{border-top:1px solid var(--line-soft);padding:var(--s-7) 0 var(--s-5);bac
     }
     window.addEventListener('resize', resize);
     resize();
+    buildStrands(narrow ? 9 : 15, narrow ? 80 : 110);
 
     var pointer = { x:0, y:0, sx:0, sy:0 };
-    var heroEl = document.getElementById('top');
     window.addEventListener('pointermove', function(e){
       pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
       pointer.y = -((e.clientY / window.innerHeight) * 2 - 1);
-      if (heroEl) { heroEl.style.setProperty('--gx', pointer.x.toFixed(3)); heroEl.style.setProperty('--gy', (-pointer.y).toFixed(3)); }
     }, { passive:true });
 
     var curSec = null, first = true, T = 0, lastY = window.scrollY, sweep = 0;
@@ -934,14 +976,17 @@ footer{border-top:1px solid var(--line-soft);padding:var(--s-7) 0 var(--s-5);bac
       hair.position.x = -pointer.sx * 0.3;
       hair.rotation.z = Math.sin(S.prog * 3.0) * 0.05;
 
-      // choose anchor nearest to the viewport centre
-      var best = null, bestR = null, bd = 1e9;
+      // choose the anchor nearest the viewport centre, with hysteresis so the
+      // scissors never flicker between two sections mid-scroll
+      var best = null, bestR = null, bd = 1e9, curEl = null, curR = null, cd = 1e9;
       for (var i = 0; i < anchors.length; i++){
         var r = anchors[i].getBoundingClientRect();
         if (r.width < 10 || r.height < 10) continue;
         var d = Math.abs(r.top + r.height/2 - H*0.5);
         if (d < bd){ bd = d; best = anchors[i]; bestR = r; }
+        if (curSec !== null && anchors[i].getAttribute('data-sec') === curSec && d < cd){ cd = d; curEl = anchors[i]; curR = r; }
       }
+      if (curEl && cd < bd + 0.14*H){ best = curEl; bd = cd; bestR = curR; }
       var tScale = 0, tx = S.x, ty = S.y, trz = S.rz, try_ = S.ry;
       if (best){
         var sec = best.getAttribute('data-sec');
@@ -952,23 +997,68 @@ footer{border-top:1px solid var(--line-soft);padding:var(--s-7) 0 var(--s-5);bac
         tScale = Math.min(Math.min(bestR.width*wpp/4.4, bestR.height*wpp/5.6) * fit, 1.6);
         var t0 = clamp((bd - 0.40*H) / (0.22*H), 0, 1);
         tScale *= 1 - t0*t0*(3 - 2*t0);
-        var cx = bestR.left + bestR.width/2, cy = clamp(bestR.top + bestR.height/2, -0.2*H, 1.2*H);
+        // fade fully out once the anchor box itself leaves the screen —
+        // nothing lingers awkwardly in the gaps between sections
+        var visH = Math.min(bestR.bottom, H) - Math.max(bestR.top, 0);
+        var visR = clamp(visH / Math.max(1, Math.min(bestR.height*0.55, H*0.3)), 0, 1);
+        tScale *= visR*visR*(3 - 2*visR);
+        // keep the whole scissors on screen and clear of the sticky header
+        // (6.0 × 5.1 = the rotated silhouette, generously bounded)
+        var navH = navEl ? Math.min(navEl.getBoundingClientRect().height, H*0.3) : 72;
+        tScale = Math.min(tScale, (H - navH - 40) * wpp / 6.0, (W - 40) * wpp / 5.1);
+        var halfPxW = (5.1*tScale/2) / wpp, halfPxH = (6.0*tScale/2) / wpp;
+        var cx = bestR.left + bestR.width/2;
+        var cy = clamp(bestR.top + bestR.height/2, navH + 16 + halfPxH, H - 14 - halfPxH);
+        cx = clamp(cx, 14 + halfPxW, W - 14 - halfPxW);
         tx = (cx/W - 0.5) * 2 * halfW; ty = -(cy/H - 0.5) * 2 * halfH;
         trz = parseFloat(best.getAttribute('data-rz')) || 0;
         try_ = parseFloat(best.getAttribute('data-ry')) || 0;
       }
       var k = first ? 1 : 1 - Math.exp(-dt*4.5);
-      if (first && best) { first = false; S.scale = 0; }
+      if (first && best) { first = false; S.scale = 0; introRun = true; }
+      if (introRun && S.introP < 1) S.introP = Math.min(1, S.introP + dt/1.15);
+      var ie = 1 - Math.pow(1 - S.introP, 3);
       S.x += (tx - S.x) * k; S.y += (ty - S.y) * k;
       S.rz += (trz - S.rz) * k; S.ry += (try_ - S.ry) * k;
       S.scale += (tScale - S.scale) * (1 - Math.exp(-dt*4));
 
-      scis.visible = S.scale > 0.02;
-      scis.scale.setScalar(Math.max(S.scale, 0.0001));
-      scis.position.set(S.x, S.y + Math.sin(T*0.8)*0.12*S.scale, 0);
+      var sc = S.scale * ie;
+      scis.visible = sc > 0.02;
+      scis.scale.setScalar(Math.max(sc, 0.0001));
+      if (ie !== lastIe){
+        lastIe = ie;
+        for (var mi = 0; mi < scisMats.length; mi++) scisMats[mi].opacity = ie;
+      }
+
+      // hard guarantee at render time: fully on screen, never under the header
+      var wpp2 = (2*halfH)/H;
+      var hhPx = (6.0*sc/2)/wpp2, hwPx = (5.1*sc/2)/wpp2;
+      var navH2 = navEl ? Math.min(navEl.getBoundingClientRect().height, H*0.3) : 72;
+      var cyPx = (0.5 - S.y/(2*halfH))*H, cxPx = (S.x/(2*halfW)+0.5)*W;
+      var minY = navH2 + 20 + hhPx, maxY = H - 14 - hhPx;
+      var minX = 14 + hwPx, maxX = W - 14 - hwPx;
+      if (maxY >= minY){
+        if (cyPx < minY) { S.y = (0.5 - minY/H)*(2*halfH); cyPx = minY; }
+        else if (cyPx > maxY) { S.y = (0.5 - maxY/H)*(2*halfH); cyPx = maxY; }
+      }
+      if (maxX >= minX){
+        if (cxPx < minX) { S.x = (minX/W - 0.5)*2*halfW; cxPx = minX; }
+        else if (cxPx > maxX) { S.x = (maxX/W - 0.5)*2*halfW; cxPx = maxX; }
+      }
+
+      scis.position.set(S.x, S.y + Math.sin(T*0.8)*0.12*sc, 0);
       scis.rotation.z = S.rz + pointer.sx * 0.08 + Math.sin(T*0.6)*0.03;
       scis.rotation.y = S.ry + S.spin + pointer.sx * 0.35 + Math.sin(S.prog*12)*0.15;
       scis.rotation.x = pointer.sy * 0.2 + Math.sin(T*0.5)*0.05;
+
+      // soft contact shadow — grounded, never a floating sticker
+      shadow.position.set(S.x, S.y - 3.1*sc, -1.1);
+      shadow.scale.set(Math.max(6.6*sc, 0.001), Math.max(2.1*sc, 0.001), 1);
+      shadow.material.opacity = 0.5 * ie * Math.min(1, sc*2.5);
+      shadow.visible = shadow.material.opacity > 0.012;
+
+      // hand over from the line-art fallback to the 3D scissors
+      if (heroFb && !heroFbGone && ie > 0.4){ heroFbGone = true; heroFb.classList.add('is-gone'); }
 
       // gentle cutting motion + snip override
       var idle = 0.035 + 0.075 * (0.5 + 0.5*Math.sin(T*0.9));
@@ -1313,5 +1403,6 @@ footer{border-top:1px solid var(--line-soft);padding:var(--s-7) 0 var(--s-5);bac
   })();
 })();
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
